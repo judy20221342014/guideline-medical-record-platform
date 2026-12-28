@@ -10,6 +10,16 @@
       "password_hash": "qrrU35sV/OD+MqIABCy5FhXIguJPrwcT1CQ34rtVmUQ=",
       "created_at": "2026-12-27T23:04:40",
       "updated_at": "2026-12-27T23:04:40"
+    },
+    {
+      "username": "zh_admin",
+      "display_name": "朱昊天",
+      "role": "admin",
+      "active": true,
+      "salt": "2FSbwoa8phiLczEqcH0/uA==",
+      "password_hash": "qKT3UUAR3HD8pp6NEu5Fo8Tg4lMEwV46TmA+aoNaqsQ=",
+      "created_at": "2026-12-28T11:57:29",
+      "updated_at": "2026-12-28T11:57:29"
     }
   ]
 }
