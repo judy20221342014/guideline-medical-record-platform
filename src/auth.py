@@ -29,16 +29,18 @@ _STORE_LOCK = threading.RLock()
 
 ROLE_LABELS = {
     "learner": "学习者",
-    "contributor": "贡献者",
+    "contributor": "贡献者（旧版兼容）",
     "reviewer": "审核人",
     "admin": "管理员",
 }
 ROLE_RANK = {"learner": 10, "contributor": 20, "reviewer": 30, "admin": 40}
+# 新授权界面只提供三种角色：普通学习者已可使用上传/AI生成等个人功能。
+ASSIGNABLE_ROLES = ("learner", "reviewer", "admin")
 ROLE_DESCRIPTIONS = {
-    "learner": "查看共享模板并使用模板填写、问诊学习。",
-    "contributor": "可以上传指南、使用 AI 生成自己的草稿。",
-    "reviewer": "包含贡献者权限，并可审核、编辑、发布共享模板。",
-    "admin": "包含审核人权限，并可管理成员与服务器设置。",
+    "learner": "所有登录用户的默认角色。可查看共享模板、上传自己的指南并用个人 Key 生成自己的工作区草稿；个人草稿仅自己可见。",
+    "contributor": "旧版兼容角色，个人能力与学习者相同；新账号不再需要分配此角色。",
+    "reviewer": "拥有学习者的全部个人能力，并可审核、编辑、发布共享模板。",
+    "admin": "拥有审核人全部能力，并可管理成员角色、重置密码及服务器公共兜底 Key。",
 }
 
 
@@ -138,7 +140,7 @@ def _serialized(func):
 def create_user(
     username: str,
     password: str,
-    role: str = "contributor",
+    role: str = "learner",
     display_name: str = "",
     path: Path | None = None,
 ) -> dict:
@@ -290,7 +292,7 @@ def _login_screen(first_run: bool = False) -> None:
                         st.error("用户名或密码不正确，或账号已停用。")
             with register_tab:
                 if registration_enabled():
-                    st.caption("注册后默认是「学习者」：可以查看共享模板、填写学习并查看原文出处；上传指南、审核发布需管理员调整角色。")
+                    st.caption("注册后即可查看共享模板、上传自己的指南并用个人 Key 生成自己的工作区草稿，也可填写学习、查看原文出处。个人草稿仅自己可见；发布到共享库由审核人把关。")
                     with st.form("register_form"):
                         reg_username = st.text_input(
                             "设置用户名（2–24位中文、字母、数字、_ 或 -）",
@@ -394,6 +396,10 @@ def require_role(required: str, action: str = "访问此页面") -> dict:
 def logout() -> None:
     import streamlit as st
 
-    for key in ("auth_username", "current_user"):
+    # 清除登录身份以及可能含有上一位用户未归档指南的页面会话缓存。
+    for key in (
+        "auth_username", "current_user", "pending_upload", "last_guideline_txt",
+        "lib_dept", "lib_category", "lib_disease",
+    ):
         st.session_state.pop(key, None)
     st.rerun()

@@ -15,11 +15,21 @@ from pathlib import Path
 from typing import Any
 
 from src import llm
+from src.auth import valid_username
 from src.provenance import _match_key as match_key, locator_is_verified, normalize_source, split_guideline_sources, valid_sources
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MATERIALS_ROOT = PROJECT_ROOT / "data" / "资料库"
+USER_MATERIALS_ROOT = PROJECT_ROOT / "data" / "我的指南"
+
+
+def user_materials_root(user: str) -> Path:
+    """每个登录用户自己的指南归档目录；用户名经过白名单校验，避免路径穿越。"""
+    name = (user or "").strip()
+    if not valid_username(name):
+        raise ValueError("无效用户名")
+    return USER_MATERIALS_ROOT / name
 
 
 # 针对现有卡片和常见概念补检索词。未收录的新卡片会退回使用标题、缩写和定义里的词。
@@ -85,24 +95,30 @@ def _guideline_meta(path: Path, raw_text: str) -> dict:
     return {"title": title, "edition": edition, "filename": path.name}
 
 
-def discover_guidelines(disease: str) -> list[dict]:
-    """只读取归属于该病种的已归档 txt 指南，按内容去重，避免旧目录副本重复。"""
+def discover_guidelines(disease: str, user: str | None = None) -> list[dict]:
+    """读取归属于该病种的已归档 txt 指南，按内容去重。
+
+    传入 user 时优先包含该用户自己的指南，同时保留平台内置的只读参考指南。
+    """
     found = []
     seen = set()
-    if not MATERIALS_ROOT.exists():
-        return found
-    for path in sorted(MATERIALS_ROOT.rglob("*.txt")):
-        if path.parent.name != "指南" or path.parent.parent.name != disease:
+    roots = [user_materials_root(user)] if user else []
+    roots.append(MATERIALS_ROOT)
+    for root in roots:
+        if not root.exists():
             continue
-        try:
-            raw = path.read_text(encoding="utf-8")
-        except Exception:
-            continue
-        fingerprint = hashlib.sha256(raw.encode("utf-8")).hexdigest()
-        if fingerprint in seen or len(raw.strip()) < 200:
-            continue
-        seen.add(fingerprint)
-        found.append({**_guideline_meta(path, raw), "text": raw, "readable": readable_text(raw)})
+        for path in sorted(root.rglob("*.txt")):
+            if path.parent.name != "指南" or path.parent.parent.name != disease:
+                continue
+            try:
+                raw = path.read_text(encoding="utf-8")
+            except Exception:
+                continue
+            fingerprint = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+            if fingerprint in seen or len(raw.strip()) < 200:
+                continue
+            seen.add(fingerprint)
+            found.append({**_guideline_meta(path, raw), "text": raw, "readable": readable_text(raw)})
     return found
 
 

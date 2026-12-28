@@ -24,14 +24,10 @@ with hero_left:
         unsafe_allow_html=True,
     )
     cta_left, cta_right = st.columns(2)
-    if auth.has_role(identity, "contributor"):
-        if cta_left.button("上传指南，创建模板", type="primary", use_container_width=True):
-            st.switch_page("src/pages/library.py")
-        if cta_right.button("打开已有模板", use_container_width=True):
-            st.switch_page("src/pages/generator.py")
-    else:
-        if cta_left.button("打开模板，边填边学", type="primary", use_container_width=True):
-            st.switch_page("src/pages/generator.py")
+    if cta_left.button("上传我的指南，创建模板", type="primary", use_container_width=True):
+        st.switch_page("src/pages/library.py")
+    if cta_right.button("打开已有模板", use_container_width=True):
+        st.switch_page("src/pages/generator.py")
 
 with hero_right:
     st.markdown(ui.hero_illustration(), unsafe_allow_html=True)
@@ -57,7 +53,7 @@ with audience_cols[2]:
 st.markdown('<div class="section-title">为什么更顺手</div>', unsafe_allow_html=True)
 features = [
     ui.feature_card("🧭", "出处有标记", "有原文出处的卡片会点亮来源；待核验内容明确标出，不冒充指南。"),
-    ui.feature_card("🩻", "大家共建模板", "102 个病种只是框架；选一个入口，喂自己的指南生成草稿。"),
+    ui.feature_card("🩻", "每人都有自己的模板", "102 个病种只是框架；每个人都可以上传自己的指南，生成自己的工作区草稿。"),
     ui.feature_card("📖", "边填写边学", "填 PSA 时顺手弄懂它和前列腺癌的关系、怎么记录、易错点。"),
     ui.feature_card("📝", "先看样稿", "示例样稿展示完整长相；也可直接改草稿，再一键回填表单。"),
 ]
@@ -65,7 +61,7 @@ st.markdown(f'<div class="feature-grid">{"".join(features)}</div>', unsafe_allow
 
 st.markdown('<div class="section-title">推荐流程</div>', unsafe_allow_html=True)
 st.markdown(
-    ui.workflow_steps(["选科室", "选病种", "上传指南", "AI 通读", "草稿审核", "填写病历"]),
+    ui.workflow_steps(["选科室", "选病种", "上传我的指南", "AI 通读", "生成我的草稿", "填写 / 共享审核"]),
     unsafe_allow_html=True,
 )
-st.caption("已有共享模板可直接进入「模板生成」；没有模板的病种，从「上传指南」开始创建。")
+st.caption("每个人都可以上传自己的指南，AI 生成只写入自己的工作区；想成为所有人可用的共享模板，再由审核人审核发布。")

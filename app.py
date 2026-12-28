@@ -63,7 +63,7 @@ with st.sidebar:
         st.caption("本地演示模式：未启用登录与角色隔离，请勿直接公开到公网。")
     else:
         st.markdown(f"**{identity.get('display_name') or identity.get('username')}** · {auth.role_label(identity)}")
-        st.caption("已登录。上传与发布权限跟随账号角色。")
+        st.caption("已登录。你可以上传自己的指南并生成个人草稿；公开共享发布需审核。")
         if st.button("退出登录", use_container_width=True):
             auth.logout()
 
@@ -76,9 +76,8 @@ with st.sidebar:
         show_help()
 
 pages = [st.Page("src/pages/landing.py", title="首页", icon="🏠", default=True)]
-# 页面本身也有服务端角色校验；这里同时隐藏无权入口，避免误点。
-if identity.get("demo") or auth.has_role(identity, "contributor"):
-    pages.append(st.Page("src/pages/library.py", title="资料库", icon="📚"))
+# 每个登录用户都能管理自己的指南并生成个人草稿；页面本身仍会做服务端角色校验。
+pages.append(st.Page("src/pages/library.py", title="资料库", icon="📚"))
 if identity.get("demo") or auth.has_role(identity, "reviewer"):
     pages.append(st.Page("src/pages/review.py", title="审核发布", icon="✅"))
 pages.append(st.Page("src/pages/generator.py", title="模板生成", icon="🧩"))

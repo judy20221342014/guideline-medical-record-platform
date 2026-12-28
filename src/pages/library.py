@@ -14,8 +14,7 @@ from src import auth, departments, kg, llm, source_finder, ui
 from src.kg_validate import validate_kg
 
 
-MATERIALS_ROOT = PROJECT_ROOT / "data" / "资料库"
-RECYCLE_ROOT = PROJECT_ROOT / "data" / "回收站"
+REFERENCE_MATERIALS_ROOT = PROJECT_ROOT / "data" / "资料库"
 
 
 @st.dialog("删除已归档指南")
@@ -23,7 +22,7 @@ def confirm_delete(stem, raw_dir):
     st.warning(f"「{stem}」将被移入回收站，之后仍可恢复。")
     left, right = st.columns(2)
     if left.button("确认删除", type="primary", use_container_width=True):
-        recycle_dir = RECYCLE_ROOT / f"{stem}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        recycle_dir = source_finder.user_materials_root(user) / "_回收站" / f"{stem}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         recycle_dir.mkdir(parents=True, exist_ok=True)
         for path in raw_dir.iterdir():
             if path.is_file() and path.stem == stem:
@@ -37,10 +36,10 @@ def confirm_delete(stem, raw_dir):
 ui.page_header(
     "📚",
     "资料库",
-    "科室与病种是可按需创建的框架：已有共享模板可直接用；没有现成模板时，上传你信任的指南，AI 通读后生成草稿。",
+    "每个人都可以上传自己的指南并用个人 Key 生成自己的工作区草稿；也可以使用平台参考指南。个人草稿只在你自己的工区，发布共享版才需要审核。",
 )
 
-identity = auth.require_role("contributor", "上传指南或使用 AI 生成草稿")
+identity = auth.require_role("learner", "使用资料库、上传自己的指南或生成个人草稿")
 user = identity["username"]
 
 def extract_text(uploaded):
@@ -119,10 +118,14 @@ def run_generation(disease, source, text, clear_pending=False):
         st.session_state.pop("pending_upload", None)
     st.success("草稿已更新。")
     next_left, next_right = st.columns(2)
-    if next_left.button("去审核发布", type="primary", use_container_width=True):
-        st.switch_page("src/pages/review.py")
-    if next_right.button("去模板生成", use_container_width=True):
-        st.switch_page("src/pages/generator.py")
+    if auth.has_role(identity, "reviewer"):
+        if next_left.button("去审核发布", type="primary", use_container_width=True):
+            st.switch_page("src/pages/review.py")
+        if next_right.button("去模板生成", use_container_width=True):
+            st.switch_page("src/pages/generator.py")
+    else:
+        if st.button("用我的草稿填写病历", type="primary", use_container_width=True):
+            st.switch_page("src/pages/generator.py")
 
 
 def render_department_grid():
@@ -216,23 +219,41 @@ def render_disease_grid(dept_name, category_name=None):
         st.rerun()
 
 
+def _safe_upload_name(name):
+    safe = Path(str(name or "").replace("\\", "/")).name.strip()
+    if not safe or safe in {".", ".."} or Path(safe).suffix.lower() not in {".pdf", ".docx"}:
+        raise ValueError("仅支持 PDF 或 DOCX 文件，文件名不能包含路径信息")
+    return safe
+
+
+def _materials_dir(root, dept_name, disease, category_name=None):
+    if category_name and disease == departments.category_generic_disease(category_name):
+        return root / dept_name / category_name / "指南"
+    return root / dept_name / disease / "指南"
+
+
+def _combined_guides(paths):
+    return "\n\n".join(f"【来源：{path.stem}】\n{path.read_text(encoding='utf-8')}" for path in paths)
+
+
 def render_disease_panel(dept_name, disease, category_name=None):
     is_generic = bool(category_name and disease == departments.category_generic_disease(category_name))
     if is_generic:
         breadcrumb_parts = [dept_name, category_name, "大类通用指南"]
-        raw_dir = MATERIALS_ROOT / dept_name / category_name / "指南"
     else:
         breadcrumb_parts = [dept_name, category_name, disease] if category_name else [dept_name, disease]
-        raw_dir = MATERIALS_ROOT / dept_name / disease / "指南"
     st.markdown(ui.breadcrumb(breadcrumb_parts), unsafe_allow_html=True)
 
-    txt_files = sorted(raw_dir.glob("*.txt")) if raw_dir.exists() else []
-    draft_exists = bool(kg.load_draft(user, disease).get("record_framework", {}).get("sections"))
+    reference_dir = _materials_dir(REFERENCE_MATERIALS_ROOT, dept_name, disease, category_name)
+    my_dir = _materials_dir(source_finder.user_materials_root(user), dept_name, disease, category_name)
+    reference_files = sorted(reference_dir.glob("*.txt")) if reference_dir.exists() else []
+    st.caption("个人指南与生成的草稿只写入你自己的账号目录，不会修改别人的指南或草稿。平台参考指南是公共只读资料。")
 
-    with st.expander("📥 上传并归档指南", expanded=True):
+    with st.expander("📥 上传并归档我的指南", expanded=True):
         uploaded = st.file_uploader("选择 PDF 或 Word 文件", type=["pdf", "docx"], key=f"up_{disease}")
         if uploaded is not None:
             try:
+                safe_name = _safe_upload_name(uploaded.name)
                 text = extract_text(uploaded)
             except Exception as exc:
                 st.error(f"文件解析失败：{exc}")
@@ -240,70 +261,91 @@ def render_disease_panel(dept_name, disease, category_name=None):
             if len(text.strip()) < 200:
                 st.error("提取到的文本过短，请确认文件可正常读取。")
             else:
-                st.success(f"已解析全文，共 {len(text):,} 字。")
-                st.session_state["pending_upload"] = {"name": uploaded.name, "text": text}
-                source = st.text_input("来源名称", value=Path(uploaded.name).stem)
-                if st.button("保存并归档", type="primary", use_container_width=True):
-                    raw_dir.mkdir(parents=True, exist_ok=True)
-                    (raw_dir / uploaded.name).write_bytes(uploaded.getvalue())
-                    txt_path = raw_dir / f"{Path(uploaded.name).stem}.txt"
+                st.success(f"已解析「{safe_name}」全文，共 {len(text):,} 字。")
+                st.session_state["pending_upload"] = {"name": safe_name, "text": text}
+                if st.button("保存并归档到我的指南", type="primary", use_container_width=True):
+                    my_dir.mkdir(parents=True, exist_ok=True)
+                    (my_dir / safe_name).write_bytes(uploaded.getvalue())
+                    txt_path = my_dir / f"{Path(safe_name).stem}.txt"
                     txt_path.write_text(text, encoding="utf-8")
                     st.session_state["last_guideline_txt"] = str(txt_path)
                     st.session_state.pop("pending_upload", None)
-                    txt_files = sorted(raw_dir.glob("*.txt")) if raw_dir.exists() else []
-                    st.success("指南已归档，请在下方选择生成方式。")
+                    st.success("指南已归档到「我的指南」，可在下方生成或更新我的草稿。")
 
-    st.markdown("### 已归档指南")
-    all_files = sorted(raw_dir.iterdir()) if raw_dir.exists() else []
-    if all_files:
-        stems = sorted({path.stem for path in all_files if path.is_file()})
-        for stem in stems:
+    my_files = sorted(my_dir.glob("*.txt")) if my_dir.exists() else []
+    st.markdown("### 我的指南")
+    if my_files:
+        for stem in sorted({path.stem for path in my_dir.iterdir() if path.is_file()}):
             col_name, col_action = st.columns([0.82, 0.18])
             col_name.markdown(f"- {stem}")
-            if col_action.button("删除", key=f"del_{stem}", use_container_width=True):
-                confirm_delete(stem, raw_dir)
+            if col_action.button("删除", key=f"del_my_{stem}", use_container_width=True):
+                confirm_delete(stem, my_dir)
     else:
-        st.caption("暂无，请先上传并归档。")
+        st.caption("你还没有上传自己的指南。可以上传 PDF/Word，或者直接使用下面的平台参考指南。")
 
-    if txt_files:
-        st.markdown("### 生成 / 更新草稿")
-        pending = st.session_state.get("pending_upload")
+    if reference_files:
+        st.markdown("### 平台参考指南（只读）")
+        for path in reference_files:
+            st.markdown(f"- {path.stem}")
+        st.caption("平台内置给所有人参考，不能在这里删除；它们不会混入你的「我的指南」。")
+
+    pending = st.session_state.get("pending_upload")
+    latest = st.session_state.get("last_guideline_txt")
+    latest_path = Path(latest) if latest else None
+    try:
+        latest_valid = bool(latest_path and latest_path.exists() and latest_path.resolve().is_relative_to(my_dir.resolve()))
+    except OSError:
+        latest_valid = False
+
+    if my_files or pending:
+        st.markdown("### 生成 / 更新我的草稿")
+        st.caption("只综合你自己上传的指南；AI 生成结果只写入你的工作区草稿，不会发布到共享库。")
         if pending:
-            st.info("你刚上传了一份指南还没归档，点「综合全部指南」会自动把它一起算进去。")
-        else:
-            st.caption("综合会使用下面「已归档指南」列表里的全部文件。")
+            st.info("你刚上传了一份指南还没归档，点「综合我的全部指南」会自动把它一起算进去。")
         col_all, col_latest = st.columns(2)
         with col_all:
-            if st.button("综合全部指南生成草稿", type="primary", use_container_width=True):
-                pending = st.session_state.get("pending_upload")
+            if st.button("综合我的全部指南生成草稿", type="primary", use_container_width=True, key="generate_my_all"):
                 if pending:
-                    raw_dir.mkdir(parents=True, exist_ok=True)
-                    (raw_dir / f"{Path(pending['name']).stem}.txt").write_text(pending["text"], encoding="utf-8")
+                    my_dir.mkdir(parents=True, exist_ok=True)
+                    (my_dir / f"{Path(pending['name']).stem}.txt").write_text(pending["text"], encoding="utf-8")
                     st.session_state.pop("pending_upload", None)
-                combined_parts = [
-                    f"【来源：{path.stem}】\n{path.read_text(encoding='utf-8')}" for path in txt_files
-                ]
-                if pending and not any(Path(pending["name"]).stem == path.stem for path in txt_files):
-                    combined_parts.append(f"【来源：{Path(pending['name']).stem}】\n{pending['text']}")
-                run_generation(disease, f"综合 {len(combined_parts)} 份指南", "\n\n".join(combined_parts))
+                paths = sorted(my_dir.glob("*.txt"))
+                run_generation(disease, f"我的指南（{len(paths)}份）", _combined_guides(paths))
         with col_latest:
-            latest = st.session_state.get("last_guideline_txt")
             if pending:
-                if st.button("仅用刚上传的这份指南生成", use_container_width=True):
+                if st.button("仅用刚上传的这份指南生成", use_container_width=True, key="generate_my_latest_pending"):
                     run_generation(disease, Path(pending["name"]).stem, pending["text"], clear_pending=True)
-            elif latest and Path(latest).exists():
-                if st.button("仅用最近归档的指南生成", use_container_width=True):
-                    run_generation(disease, Path(latest).stem, Path(latest).read_text(encoding="utf-8"))
+            elif latest_valid:
+                if st.button("仅用最近归档的我的指南生成", use_container_width=True, key="generate_my_latest"):
+                    run_generation(disease, latest_path.stem, latest_path.read_text(encoding="utf-8"))
             else:
-                st.caption("上传后会出现「仅用这份」选项。")
+                st.caption("归档后，这里可以仅用最近上传的我的指南更新草稿。")
+
+    if reference_files:
+        st.markdown("### 用平台参考指南生成")
+        st.caption("没有自己的指南时，也可以先用平台参考指南生成；结果只写入你自己的草稿，不会改参考库或别人的草稿。")
+        if st.button(
+            f"用平台参考指南生成我的草稿（{len(reference_files)}份）",
+            type="primary" if not (my_files or pending) else "secondary",
+            use_container_width=True,
+            key="generate_reference_all",
+        ):
+            run_generation(disease, f"平台参考指南（{len(reference_files)}份）", _combined_guides(reference_files))
+
+    if not (my_files or pending or reference_files):
+        st.info("暂无可用的指南。请先在上方上传并归档你的指南。")
 
     draft_exists = bool(kg.load_draft(user, disease).get("record_framework", {}).get("sections"))
     if draft_exists:
-        st.success("工作区已有草稿。")
-        if st.button("去审核发布", type="primary", use_container_width=True):
-            st.switch_page("src/pages/review.py")
+        st.success("你的工作区已有该病种草稿，只有你自己能看到和填写。")
+        action_left, action_right = st.columns(2)
+        if action_left.button("用我的草稿填写病历", type="primary", use_container_width=True, key="use_my_draft"):
+            st.switch_page("src/pages/generator.py")
+        if auth.has_role(identity, "reviewer"):
+            if action_right.button("去审核草稿", use_container_width=True, key="go_review_from_library"):
+                st.switch_page("src/pages/review.py")
     else:
-        st.info("该病种暂无草稿。")
+        st.info("你的工作区还没有该病种草稿。")
 
     back_label = "← 返回病种"
     if st.button(back_label, use_container_width=False):

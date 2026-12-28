@@ -120,7 +120,7 @@ else:
 
 st.markdown("---")
 st.markdown("### 成员与角色")
-st.caption("新访客可在登录页选择「注册新账号」，自行设置用户名和密码，初始角色固定为只读学习者。贡献者、审核人、管理员只能由管理员在这里调整。")
+st.caption("新访客可在登录页选择「注册新账号」，自行设置用户名和密码，初始角色固定为学习者。学习者已经可以上传自己的指南并生成个人工作区草稿；审核人、管理员只能由管理员在这里调整。")
 if auth.auth_required():
     st.success("登录与角色权限已启用。")
 else:
@@ -129,9 +129,9 @@ else:
     )
 
 with st.expander("角色能做什么", expanded=False):
-    for role in ("learner", "contributor", "reviewer", "admin"):
+    for role in auth.ASSIGNABLE_ROLES:
         st.markdown(f"- **{auth.ROLE_LABELS[role]}**：{auth.ROLE_DESCRIPTIONS[role]}")
-    st.caption("贡献者不能发布；审核人可以审核并发布。当前尚未强制“作者≠审核人”，正式教学团队建议由不同的人分别担任贡献者与审核人。")
+    st.caption("个人上传、AI 生成自己的草稿是每个登录用户都能使用的能力，不需要申请贡献者。审核人负责把可信草稿发布到共享库；当前尚未强制“作者≠审核人”。")
 
 if auth.auth_required():
     st.caption("账号保存在当前服务器实例的 data/系统/users.json。Streamlit Community Cloud 免费实例重启或重部署可能丢失运行期新注册账号；如需长期保存，请接入外部数据库并定期备份。")
@@ -165,8 +165,8 @@ with st.expander("新增成员", expanded=not users):
         new_password = st.text_input("初始密码（至少 10 位）", type="password")
         new_role = st.selectbox(
             "角色",
-            list(auth.ROLE_LABELS.keys()),
-            index=1,
+            list(auth.ASSIGNABLE_ROLES),
+            index=0,
             format_func=lambda role: auth.ROLE_LABELS[role],
         )
         create_clicked = st.form_submit_button("创建账号", type="primary", use_container_width=True)
@@ -186,10 +186,13 @@ if users:
             format_func=lambda name: f"{name} · {next((u.get('display_name','') for u in users if u['username'] == name), '')}",
         )
         current_row = next((user for user in users if user["username"] == target), None)
+        role_options = list(auth.ASSIGNABLE_ROLES)
+        if current_row and current_row.get("role") not in role_options:
+            role_options.append(current_row["role"])
         choice = st.selectbox(
             "新角色",
-            list(auth.ROLE_LABELS.keys()),
-            index=list(auth.ROLE_LABELS.keys()).index(current_row.get("role", "contributor")) if current_row else 0,
+            role_options,
+            index=role_options.index(current_row.get("role")) if current_row and current_row.get("role") in role_options else 0,
             format_func=lambda role: auth.ROLE_LABELS[role],
             key="role_update_choice",
         )
@@ -215,6 +218,6 @@ st.markdown(
     "1. 设置 `PLATFORM_AUTH_REQUIRED=true` 并重启，完成管理员初始化后再发送链接。\n"
     "2. 只通过 HTTPS 反向代理对外提供访问，限制服务器文件权限并做好备份。\n"
     "3. 建议设置 `PLATFORM_KEYRING_KEY` 作为个人 Key 保险箱的服务器主密钥；每个成员在「设置」保存自己的 DeepSeek Key。\n"
-    "4. 给成员分配最小必要角色；贡献者不能发布，成员管理仅管理员可见。\n"
+    "4. 个人上传与 AI 生成对每个登录用户开放；只有可信的审核人和管理员可以发布共享版，成员管理仅管理员可见。\n"
     "5. 面向真实临床使用前，仍需完成合规评估、数据脱敏和审计要求。"
 )

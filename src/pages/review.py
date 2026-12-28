@@ -315,11 +315,11 @@ with tab_overview:
     if pending_cards:
         if st.button(f"🔍 从已归档指南自动为 {len(pending_cards)} 张卡找原文出处", type="primary", key="auto_source_button"):
             api_key = llm.load_api_key(reviewer)
-            guides = source_finder.discover_guidelines(disease)
+            guides = source_finder.discover_guidelines(disease, user=user)
             if not api_key:
                 st.error("当前账号还没有可用的 DeepSeek Key。请先到「设置」填写并保存自己的 Key；管理员也可配置服务器公共 Key 作为兜底。")
             elif not guides:
-                st.error("这个病种在 data/资料库/ 下没有找到已归档的指南 txt，请先在资料库上传指南。")
+                st.error("这个病种没有找到已归档的指南 txt。请让作者先在自己的资料库上传指南，或使用平台参考指南。")
             else:
                 with st.status("正在从已归档指南自动检索并核对原文出处…", expanded=True) as auto_status:
                     auto_progress = st.progress(0)
