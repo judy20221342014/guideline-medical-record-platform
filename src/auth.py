@@ -9,12 +9,14 @@ PLATFORM_AUTH_REQUIRED=1 才会强制登录，并按角色隐藏/拦截页面。
 from __future__ import annotations
 
 import base64
+import functools
 import hashlib
 import hmac
 import json
 import os
 import re
 import secrets as py_secrets
+import threading
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -23,6 +25,7 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STORE = PROJECT_ROOT / "data" / "系统" / "users.json"
 PBKDF2_ITERATIONS = 260_000
+_STORE_LOCK = threading.RLock()
 
 ROLE_LABELS = {
     "learner": "学习者",
@@ -63,6 +66,11 @@ def _truthy(value: Any) -> bool:
 
 def auth_required() -> bool:
     return _truthy(_secret("PLATFORM_AUTH_REQUIRED", False))
+
+
+def registration_enabled() -> bool:
+    """是否允许访客自助注册；默认开启，可用 PLATFORM_ALLOW_REGISTRATION=false 关闭。"""
+    return _truthy(_secret("PLATFORM_ALLOW_REGISTRATION", True))
 
 
 def store_path() -> Path:
@@ -117,6 +125,16 @@ def list_users(path: Path | None = None) -> list[dict]:
     return [_public_user(user) for user in _read_store(path).get("users", [])]
 
 
+def _serialized(func):
+    """同一进程内的账号写入串行化，避免两个同时注册互相覆盖。"""
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        with _STORE_LOCK:
+            return func(*args, **kwargs)
+    return wrapper
+
+
+@_serialized
 def create_user(
     username: str,
     password: str,
@@ -152,6 +170,11 @@ def create_user(
     return _public_user(user)
 
 
+def register_user(username: str, password: str, display_name: str = "", path: Path | None = None) -> dict:
+    """公开自助注册入口：只能创建学习者，不允许通过表单自选或提升角色。"""
+    return create_user(username, password, "learner", display_name, path=path)
+
+
 def authenticate(username: str, password: str, path: Path | None = None) -> dict | None:
     data = _read_store(path)
     username = (username or "").strip().lower()
@@ -171,6 +194,7 @@ def authenticate(username: str, password: str, path: Path | None = None) -> dict
     return _public_user(user)
 
 
+@_serialized
 def update_user(username: str, *, role: str | None = None, active: bool | None = None, display_name: str | None = None, path: Path | None = None) -> dict:
     data = _read_store(path)
     user = next((row for row in data["users"] if row.get("username", "").lower() == username.lower()), None)
@@ -193,6 +217,7 @@ def update_user(username: str, *, role: str | None = None, active: bool | None =
     return _public_user(user)
 
 
+@_serialized
 def reset_password(username: str, new_password: str, path: Path | None = None) -> None:
     if len(new_password or "") < 10:
         raise AuthError("密码至少需要 10 位")
@@ -248,19 +273,59 @@ def _login_screen(first_run: bool = False) -> None:
                 st.caption("请先在本机完成初始化，再把访问地址发给其他人。账号与哈希密码只保存在服务器的 data/系统/ 中。")
                 return
 
-            st.caption("请输入管理员为你创建的账号。所有指南生成与发布权限都跟随账号角色。")
-            with st.form("login_form"):
-                username = st.text_input("用户名", autocomplete="username")
-                password = st.text_input("密码", type="password", autocomplete="current-password")
-                submitted = st.form_submit_button("登录", type="primary", use_container_width=True)
-            if submitted:
-                user = authenticate(username, password)
-                if user:
-                    st.session_state["auth_username"] = user["username"]
-                    st.session_state["current_user"] = user["username"]
-                    st.rerun()
+            st.caption("请登录已有账号，或自助注册一个新账号。所有指南生成与发布权限都跟随账号角色。")
+            login_tab, register_tab = st.tabs(["登录", "注册新账号"])
+            with login_tab:
+                with st.form("login_form"):
+                    username = st.text_input("用户名", autocomplete="username", key="login_username")
+                    password = st.text_input("密码", type="password", autocomplete="current-password", key="login_password")
+                    submitted = st.form_submit_button("登录", type="primary", use_container_width=True)
+                if submitted:
+                    user = authenticate(username, password)
+                    if user:
+                        st.session_state["auth_username"] = user["username"]
+                        st.session_state["current_user"] = user["username"]
+                        st.rerun()
+                    else:
+                        st.error("用户名或密码不正确，或账号已停用。")
+            with register_tab:
+                if registration_enabled():
+                    st.caption("注册后默认是「学习者」：可以查看共享模板、填写学习并查看原文出处；上传指南、审核发布需管理员调整角色。")
+                    with st.form("register_form"):
+                        reg_username = st.text_input(
+                            "设置用户名（2–24位中文、字母、数字、_ 或 -）",
+                            autocomplete="username",
+                            key="register_username",
+                        )
+                        reg_display = st.text_input("显示名称（选填）", key="register_display")
+                        reg_password = st.text_input(
+                            "设置密码（至少10位）", type="password", autocomplete="new-password", key="register_password"
+                        )
+                        reg_confirm = st.text_input(
+                            "再次输入密码", type="password", autocomplete="new-password", key="register_confirm"
+                        )
+                        reg_consent = st.checkbox(
+                            "我已知晓：本平台仅用于教学科研，不输入真实患者隐私信息。",
+                            key="register_consent",
+                        )
+                        registered = st.form_submit_button("注册并登录", type="primary", use_container_width=True)
+                    if registered:
+                        if not reg_consent:
+                            st.error("请先阅读并勾选教学科研用途说明。")
+                        elif reg_password != reg_confirm:
+                            st.error("两次输入的密码不一致。")
+                        else:
+                            try:
+                                user = register_user(reg_username, reg_password, reg_display)
+                            except AuthError as exc:
+                                st.error(str(exc))
+                            else:
+                                st.session_state["auth_username"] = user["username"]
+                                st.session_state["current_user"] = user["username"]
+                                st.rerun()
+                    st.caption("请记住自己设置的密码；当前版本未绑定邮箱，忘记密码需联系管理员重置。")
                 else:
-                    st.error("用户名或密码不正确，或账号已停用。")
+                    st.info("管理员已关闭自助注册。请联系管理员为你创建账号。")
             st.caption("仅供教学科研使用，请勿上传或输入真实患者隐私信息。")
 
 

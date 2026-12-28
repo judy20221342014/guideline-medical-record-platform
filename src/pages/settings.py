@@ -120,6 +120,7 @@ else:
 
 st.markdown("---")
 st.markdown("### 成员与角色")
+st.caption("新访客可在登录页选择「注册新账号」，自行设置用户名和密码，初始角色固定为只读学习者。贡献者、审核人、管理员只能由管理员在这里调整。")
 if auth.auth_required():
     st.success("登录与角色权限已启用。")
 else:
@@ -131,6 +132,9 @@ with st.expander("角色能做什么", expanded=False):
     for role in ("learner", "contributor", "reviewer", "admin"):
         st.markdown(f"- **{auth.ROLE_LABELS[role]}**：{auth.ROLE_DESCRIPTIONS[role]}")
     st.caption("贡献者不能发布；审核人可以审核并发布。当前尚未强制“作者≠审核人”，正式教学团队建议由不同的人分别担任贡献者与审核人。")
+
+if auth.auth_required():
+    st.caption("账号保存在当前服务器实例的 data/系统/users.json。Streamlit Community Cloud 免费实例重启或重部署可能丢失运行期新注册账号；如需长期保存，请接入外部数据库并定期备份。")
 
 try:
     users = auth.list_users()
