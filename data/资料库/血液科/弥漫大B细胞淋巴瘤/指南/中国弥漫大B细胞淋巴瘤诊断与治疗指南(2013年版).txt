@@ -1,0 +1,358 @@
+·816· 中华血液学杂志 2013年9月第34卷第9期Chin J Hematol, September 2013, Vol. 34, No.9
+∙标准与讨论∙
+中国弥漫大 B细胞淋巴瘤诊断与治疗指南 （2013年版）
+中华医学会血液学分会、 中国抗癌协会淋巴瘤专业委员会
+DOI： 10.3760/cma.j.issn. 0253-2727.2013.09.019
+通信作者 ：李军民，上海交通大学医学院附属瑞金医院血液
+科200025， Email：lijunmin@medmail.com.cnChinese guidelines for diagnosis and treatment of difuse
+large B cell lymphoma （2013）Chinese Society of Hematolo-
+gy, Chinese Medical Association/Chinese Society of Lympho-ma, Chinese Anti-cancer AssociationCorresponding author: LI Jun-min, Department of Hematolo-
+gy, Ruijin Hospital, Shanghai Jiaotong University School of
+Medicine, Shanghai 200025, China. Email:lijunmin@med -
+mail.com.cn
+弥漫大 B细胞淋巴瘤 （DLBCL）是成人淋巴瘤中最常见
+的一种类型 ，并且是一组在临床表现和预后等多方面具有很
+大异质性的恶性肿瘤 。其发病率占非霍奇金淋巴瘤 （NHL）
+的31％～34％ ，在亚洲国家一般大于 40％
+［1-2］。我国 2011年
+一项由 24个中心联合进行 、共收集 10002例病例样本的分
+析报告指出 ，在中国 DLBCL占所有 NHL的45.8%，占所有淋
+巴瘤的 40.1%［3］。
+作为一种侵袭性 NHL， DLBCL的自然病程相对较短 ，但
+一定比例的患者可以在接受恰当治疗后得到治愈［4］。既往，
+DLBCL的治疗以化疗为主 ，患者在接受包含蒽环类药物的
+联合化疗后 ，约1/3患者生存期在 5年以上［4-5］。利妥昔单抗
+联合化学治疗方案的出现进一步将 DLBCL患者的长期生存
+率明显提高［6-9］。而PET-CT引入疾病评估体系后 ，能更精确
+地指导临床的治疗和判断疾病的预后 。
+现参照《ESMO弥漫大 B细胞淋巴瘤诊断 、治疗和随访
+的临床推荐 》［10］以及《NCCN肿瘤学临床实践指南非霍奇金
+淋巴瘤分册 》［11］，并结合中国的实际情况 ，我们制订了本指
+南。
+一、定义
+DLBCL是肿瘤性大 B淋巴细胞呈弥漫性生长 ，肿瘤细
+胞的核与正常组织细胞的核大小相近或大于组织细胞的核 ，
+通常大于正常淋巴细胞的 2倍。
+在WHO的2008年分类中 ，根据组织形态学改变将
+DLBCL分为中心母细胞型 、免疫母细胞型以及间变型 ，特殊
+的少见亚型如纵隔大 B细胞淋巴瘤 、血管内大 B细胞淋巴瘤
+和富于 T细胞/组织细胞型等 。
+二、诊断、分期及预后1.诊断：DLBCL依靠活检组织病理学和免疫组化分析
+明确诊断 。需要针对 CD20、CD3、CD5、CD10、BCL- 2、BCL-
+6、GCET1、FOXP 1、IRF4/MUM1 、Ki-67及CD21进行检测 。
+某些病例可选做 cyclin D1 、κ/λ、CD138、EBV、ALK、HTLV1
+等。
+疑有病变的淋巴结应尽量完整切除行病理检查 ，细针穿
+刺或粗针穿刺活检一般不适用于初发淋巴瘤的诊断 。在特
+定情况下 ，无法对可疑淋巴结进行切除活检时 ，细针或粗针
+穿刺活检联合其他辅助技术 ［免疫组化 ，流式细胞术 ，PCR技
+术扩增克隆性免疫球蛋白轻 、重链基因 （IgL、IgH）和T细胞
+受体（TCR）基因重排 ，针对 t（14;18） 、t（8;14） 、t（3;v）FISH检
+测等］可以对淋巴瘤进行诊断 （参照 2012版NCCN指南的建
+议） 。如果所取的组织其检查结果无法帮助临床医师对疾病
+作出诊断， 应该再次进行活检 。
+DLBCL是一种多基因作用所致的肿瘤 ，显示基因学的
+异质性。随着 DNA微阵列（DNA microarray ）技术的出现 ，
+依据基因表达模式的不同 ，将DLBCL分为生发中心 B细胞
+样淋巴瘤 （germinal center B-cell-like lymphoma ） 、活化 B细
+胞样淋巴瘤 （activated B-cell-like lymphoma ）［12-14］和第三型
+DLBCL（Type 3DLBCL）［15］。
+通过检测生发中心 B细胞标志 （CD10、BCL- 6、GCET1）
+和非生发中心的 B细胞标志 （FOXP 1、MUM1）可将 DLBCL
+分为 GCB亚型和 nonGCB亚型，尽管这种应用免疫组化进
+行病理分型对临床预后的指导意义仍有争议 ，但仍建议保留
+此病理分型以进一步积累数据［16-17］。
+2.分期及预后 ：目前分期采用 Ann Arbor/Cotswords 分
+期系统对 DLBCL患者进行分期 。通过全面的分期检查 ，可
+以准确地了解肿瘤的病变侵犯范围及患者的机体状况 。但
+是其对患者预后判断的临床价值不及国际预后指数 （IPI） ，
+因此在制定最佳治疗方案时并不建议作为主要参考因素 。
+IPI是目前公认的 DLBCL预后判断指标 ，预后不良因素
+包括：年龄＞60 岁、病变为Ⅲ/Ⅳ期、LDH＞正常值上限 、
+ECOG体能状态评分 ≥2及结外侵犯部位 ≥2处。低危组（0~1
+分） 、低中危组（2分） 、高中危组（3分） 、高危组（4~5分）患者 5
+年总体生存率分别为 70%~80% 、50%~60% 、40%~50% 和
+20%~30% 。年龄调整的 IPI（aaIPI）以病变为 Ⅲ/Ⅳ期、LDH＞
+正常值上限 、体能状态 ECOG评分≥2作为评分标准 ，适用于
+年龄＜60 岁的患者 。
+三、治疗
+1.治疗前评估 ：治疗前必须进行以下检查项目 （1）病史
+Q2xvdWRWZXJzaW9uLQo?
+
+中华血液学杂志 2013年9月第34卷第9期Chin J Hematol, September 2013, Vol. 34, No.9 ·817·
+包括 B症状。 （2）体格检查 ：包括一般状况 、全身皮肤 、浅表淋
+巴结（特别是韦氏环 ）、肝脾和腹部肿块 。 （3）体能状态 。 （4）实
+验室检查 ：血、尿、便常规，肝、肾功能，心电图（EKG） ，LDH，
+β2-微球蛋白 （β2-MG） 。 （5）除常规检查外 ，DLBCL患者治疗
+前都应该接受骨髓穿刺和活检 ，以明确是否存在骨髓受侵
+犯。骨髓活检样本至少应在 1.0cm以上。 （6）检测 HBV表面
+抗原/抗体和核心抗原/抗体 、HBV DNA 拷贝数以及 HIV，对
+丙型肝炎指标的检测只要求在高危个体中进行 。 （7）影像学
+检查：①所有患者应行颈部 、胸部、腹部、盆腔 CT检查；②
+PET-CT已经在国际上广泛地应用于淋巴瘤患者的精确诊断
+和疗效评价 ，建议进行 ；③心脏超声影像 ；④胃肠道受侵时行
+胃肠内镜检查 ；⑤中枢神经系统 （CNS）受侵时行腰椎穿刺以
+及磁共振成像 （MRI）检查。
+2.一线治疗方案选择 ：在利妥昔单抗问世之前 ，传统的
+以蒽环类为基础的 CHOP（环磷酰胺 、阿霉素、长春新碱 、泼
+尼松）方案是 DLBCL的一线治疗 ，随着利妥昔单抗的应用 ，
+DLBCL患者的长期存活率得到明显改善 ，这使得 DLBCL成
+为有可能实现长期无病生存的一种恶性肿瘤 。目前推荐的
+一线治疗选择：
+（1）年轻（年龄≤60岁）低危（aaIPI 0~1分）患者：标准治
+疗为 6~8个疗程的 R-CHOP21。 MInT研究亚组分析结果提
+示，aaIPI为1分的患者对标准治疗的应答水平总体上低于
+aaIPI为0分的患者， 因此有必要进一步进行治疗分层 。aaIPI
+为0分的患者可考虑 6个疗程 R-CHOP21 方案；而aaIPI为1
+分的患者则考虑 8个疗程 R-CHOP21 方案，若患者同时伴有
+巨大肿块 （≥7.5cm）可在 8个疗程 R-CHOP21 方案的基础上
+加入受累野放疗 （RT） ，或直接采用高强度 R-ACVBP 方案。
+（2）年轻高危 （aaIPI≥2分）患者：目前尚无标准方案 ，推
+荐在 R-CHOP 的基础上增加药物或给药密度以提高疗效 。
+对于经治疗后达到完全缓解 （CR）的高危患者 ，也推荐进行
+自体造血干细胞移植 （AHSCT）作为巩固治疗 。
+（3）老年（年龄 >60岁）患者：考虑 8R-6CHOP21 治疗。
+对于其中的超高龄 （年龄>80岁）患者，若无心功能不全 ，则
+推荐 6个疗程的 R-miniCHOP21 方案；若存在心功能不全 ，则
+应慎用阿霉素 。如为睾丸 DLBCL， 在接受化疗之后建议行
+对侧睾丸放疗 。
+3. CNS预防治疗 ：中高危和高危患者 ，特别是对于 1个
+以上部位结外累及或 LDH升高的患者 ，有CNS复发的风
+险。CNS预防治疗对于这些患者是必需的 。睾丸和乳腺淋
+巴瘤患者应接受 CNS预防治疗 。
+4.复发、难治患者的治疗选择 ：可选择其他与 CHOP无
+交叉耐药的药物即二线方案化疗 ±利妥昔单抗或个体化方
+案。如患者具备移植条件且达 CR或部分缓解 （PR）则于化
+疗后行造血干细胞移植 （HSCT）±局部 RT（30～40 Gy） ，或进
+入临床试验 ；如患者不具备移植条件或治疗之后疾病状态仍
+为稳定或进展则进入临床试验或行最佳支持治疗 。
+5.并发症治疗：（1）CNS侵犯的防治 ：存在鼻旁窦 、睾丸和骨髓受累 ，或
+是LDH升高且有两个或以上结外位点受累的患者可能存在
+较高的淋巴瘤 CNS侵犯风险 ，可考虑 4~8次鞘内注射甲氨蝶
+呤（MTX）±阿糖胞苷 （Ara-C）或3.0~3.5 g/m2MTX静脉滴注
+作为预防 ；若患者同时存在 CNS实质受累则应考虑将全身
+性MTX加入治疗方案 ；若患者同时存在软脑膜受累则考虑
+4~8次鞘内注射 MTX±Ara-C±3.0~3.5 g/m2MTX静脉滴注 。
+（2）心脏不良反应的防治 ：主要是控制蒽环类药物累积
+总量，对于老年患者尤为重要 。阿霉素在 450~550 mg/m2，表
+柔比星低于 900mg/m2，吡柔比星低于 900mg/m2，米托蒽醌
+低于 140mg/m2。
+（3）HBV再激活：我国 DLBCL患者的 HBV携带率较
+高，使用化疗药物或利妥昔单抗均可能引起 HBV的再激活 ，
+导致暴发性肝炎等严重后果 。根据美国肝病学会
+（AASLD） 、欧洲肝脏研究学会 （EASL）以及亚太肝脏研究学
+会（APASL）关于 HBV再激活的管理建议 ，所有计划接受化
+疗或利妥昔单抗治疗的患者应先检查乙型肝炎病毒表面抗
+原（HBsAg） ，若为阳性则必须在肿瘤开始治疗之前检测病毒
+载量并启动合适的抗病毒治疗 。如果 HBV DNA ≤2000
+IU/ml或化疗疗程 1年以下者可选用拉米夫定或替比夫定进
+行抗病毒治疗 。反之，则首选恩替卡韦或替诺福韦进行抗病
+毒治疗。在化疗和 （或）利妥昔单抗治疗期间 ，应密切监测
+HBV各项指标的变化 。在完成肿瘤治疗后的至少半年内仍
+有必要保持抗病毒治疗 ，有条件的患者应持续抗病毒治疗至
+达到肝病治疗终点 ［乙型肝炎病毒 e抗原（HBeAg）阳性患者
+出现 HBeAg血清转换 ，HBV DNA 持续处于不可检测水平 ，
+以及 HBeAg阴性患者的 HBsAg消失］［18］。
+四、随访
+1.时间：完成治疗后第 1年每 3个月 1次；第2年每 6个
+月1次，3年以上每年 1次。
+2.内容：血常规、肝肾功能 、LDH、β2-MG、EKG、腹部（肝
+脏、胰脏、腹膜后）B超、X线胸片（正侧位）或CT，以及其他必
+要检查。
+五、疗效标准
+疗效评估建议在治疗完成后 8周进行，具体标准见表 1、
+2。国际临床研究提示基于 PET/CT的中期疗效评估存在一
+定的预后价值 ，可考虑在完成 2~4个疗程的治疗后进行 。评
+估结果为 CR的患者应继续完成既定治疗方案 ，评估结果为
+PR而肿瘤体积缩小程度较高的患者也可考虑继续完成既定
+治疗方案或加入针对局灶肿块的 RT，评估结果为 PR但肿瘤
+体积缩小程度不理想的患者可考虑直接转入二线治疗 ，而评
+估结果为疾病稳定或进展的患者则应立即转入二线治疗 。
+附录：治疗方案汇总
+1.一线治疗方案 ：R-CHOP21： 利妥昔单抗 +环磷酰胺 +
+阿霉素 +长春新碱 +泼尼松【1类】 ；R-剂量调整 EPOCH： 利妥
+昔单抗 +依托泊苷 +泼尼松 +长春新碱 +环磷酰胺 +阿霉素【2B
+Q2xvdWRWZXJzaW9uLQo?
+
+·818· 中华血液学杂志 2013年9月第34卷第9期Chin J Hematol, September 2013, Vol. 34, No.9
+表1弥漫性大 B细胞淋巴瘤疗效标准 （非PET-CT）
+治疗反应
+CR
+CRu
+PR
+复发/进展体检
+正常
+正常正常
+正常
+正常
+肝脾缩小
+肝脏/脾脏增大， 新病灶淋巴结
+正常正常正常
+正常
+缩小50%以上
+缩小50%以上
+新发或增大淋巴结肿块
+正常正常缩小75%以上
+正常缩小50%以上
+缩小50%以上
+新发或增大骨髓
+正常不确定正常或不确定
+阳性
+无关
+无关
+复发
+注：CR：完全缓解 ；CRu：不确定的完全缓 解；PR：部分缓解 ；CT为评价淋巴结病变的主要手段 。不论治疗前病变范围如何 ，治疗后均需进
+行胸、腹及盆腔 CT检查；在治疗前骨髓侵犯阳性患者需评价 CR疗效或治疗随访中有血常规异常等临床指征时需要进行骨髓穿刺及活检
+表2弥漫性大 B细胞淋巴瘤修正疗效标准 （含PET-CT）
+疗效
+CR
+PR
+SD
+复发或PD定义
+所有的病灶证据均消失
+可测量病灶缩小， 没有
+新病灶
+未达CR、PR或PD
+任何新增加的病灶或原
+病灶，直径增大≥ 50%结内肿块
+①治疗前 FDG高亲和性或 PET阳性；PET阴性
+的任何大小淋巴结； ②FDG亲和性不定或 PET
+阴性，CT显示病灶缩至正常大小
+6个最大病灶 SPD缩小≥50%，其他结节大小未
+增加：①治疗前 FDG高亲和性或 PET阳性；原受
+累部位有 1或多个PET阳性病灶； ②FDG亲和性
+不定或PET阴性，CT显示病灶缩小
+①治疗前 FDG高亲和性或 PET阳性，治疗后原
+病灶仍为 PET阳性；CT或PET显示没有新病灶；
+②FDG亲和性不定或 PET阴性，CT显示原病灶
+大小没有改变
+出现任何径线> 1.5cm的新病灶； 多个病灶 SPD
+增大≥50%或治疗前短径> 1.0cm的单病灶的最
+大径增大≥ 50%，治疗前FDG高亲和性或 PET阳
+性病灶在治疗后 PET阳性脾脏、肝脏
+不能触及， 结节消失
+结节SPD（或单个结
+节最大横径 ）缩小≥
+50%；肝、脾无增大
+任何病灶 SPD增大>
+50%骨髓
+重复活检结果阴性； 如果形
+态学不能确诊， 需要免疫组
+化结果阴性
+如果治疗前阳性， 则不作为
+疗效判断标准； 细胞类型应
+该明确
+新发或复发
+注：CR：完全缓解 ；PR：部分缓解 ；SD：疾病稳定 ；PD：疾病进展 ；FDG： ［18F］脱氧葡萄糖 ；PET：正电子发射断层成像 ；SPD：最大垂直径
+乘积之和
+类】 ；R-miniCHOP21： 利妥昔单抗 +减剂量的 CHOP21（剂量
+降为标准剂量的二分之一至三分之一 ） 。
+2.对左心功能不全患者的一线治疗方案 ：R-CEOP： 利
+妥昔单抗 +环磷酰胺 +依托泊苷 +长春新碱 +泼尼松；
+R-CDOP： 利妥昔单抗 +环磷酰胺 +脂质体阿霉素 +长春新碱 +
+泼尼松。
+3.一线巩固治疗 ：治疗后达到 CR的高危患者可以考虑
+进行大剂量化疗+自体造血干细胞移植 。
+4.二线治疗方案 （考虑大剂量化疗 +自体造血干细胞移
+植）：DHAP（地塞米松 +顺铂 +阿糖胞苷 ）±利妥昔单抗 ；
+ESHAP（依托泊苷 、甲泼尼龙 、顺铂、阿糖胞苷 ）±利妥昔单
+抗；GDP（吉西他滨 +地塞米松 +顺铂）±利妥昔单抗 ；GemOX（吉西他滨 +奥沙利铂 ）±利妥昔单抗 ；ICE（异环磷酰胺 +卡
+铂+依托泊苷 ）±利妥昔单抗 ；MINE（美司钠/异环磷酰胺 、米
+托蒽醌和依托泊苷 ）±利妥昔单抗 ；剂量调整 EPOCH（依托泊
+苷+泼尼松+长春新碱+环磷酰胺+阿霉素 ）±利妥昔单抗 。
+5.二线治疗方案 （不考虑大剂量化疗 +自体造血干细胞
+移植） ：临床试验 ；CEPP+利妥昔单抗 ；EPOCH（依托泊苷 +泼
+尼松+长春新碱+ 环磷酰胺+阿霉素 ）+利妥昔单抗 。
+（执笔：李军民）
+（主审专家： 管忠震、沈悌、沈志祥、姜文奇）
+参加指南讨论的专家 （以姓氏笔划排序 ） ：于力（解放军总医
+院）；马军（哈尔滨血液病肿瘤研究所 ） ；王华庆（天津医科大学附属
+Q2xvdWRWZXJzaW9uLQo?
+
+中华血液学杂志 2013年9月第34卷第9期Chin J Hematol, September 2013, Vol. 34, No.9 ·819·
+肿瘤医院 ） ；王建祥（中国医学科学院血液学研究所 、血液病医院 ） ；
+王健民（第二军医大学长海医院 ） ；石远凯（中国医学科学院肿瘤医
+院） ；冯继锋（南京医科大学附属肿瘤医院 ） ；朱军（北京大学肿瘤医
+院） ；刘霆（四川大学华西临床医学院 ） ；江倩（北京大学人民医院 、北
+京大学血液病研究所 ） ；李小秋（复旦大学附属肿瘤医院 ） ；何小慧
+（中国医学科学院肿瘤医院 ） ；宋玉琴（北京大学肿瘤医院 ） ；李军民
+（上海交通大学附属瑞金医院 ） ；李建勇（南京医科大学附属南京第
+一医院） ；李娟（中山大学附属第一医院 ） ；吴德沛（苏州大学附属第
+一医院） ；邱录贵（中国医学科学院血液学研究所 、血液病医院 ） ；沈
+志祥（上海交通大学附属瑞金医院 ） ；沈悌（中国医学科学院北京协
+和医院） ；范云（浙江省肿瘤医院 ） ；金洁（浙江大学附属第一医院 ） ；
+周道斌（中国医学科学院北京协和医院 ） ；赵永强（中国医学科学院
+北京协和医院 ） ；胡建达（福建医科大学附属协和医院 ） ；姜文奇（中
+山大学附属肿瘤医院 ） ；洪小南（复旦大学附属肿瘤医院 ） ；徐卫（南
+京医科大学附属南京第一医院 ） ；徐兵（南方医科大学南方医院 ） ；夏
+忠军（中山大学附属肿瘤医院 ） ；郭晔（复旦大学附属肿瘤医院 ） ；黄
+晓军（北京大学人民医院 、北京大学血液病研究所 ） ；黄慧强（中山大
+学附属肿瘤医院 ） ；管忠震（中山大学附属肿瘤医院 ）
+参考文献
+［1］Korl AD, le Gessie S, Snijder S, et al. Primary extranodal non-
+Hodgkin’ s lymphoma (NHL): the impact of alternative defini-
+tions tested in the Comprehensive Cancer Centre West popula-
+tion-based NHL registry. Ann Oncol, 2003, 14:131-139.
+［2］纪小龙，申明识. 我国淋巴结外淋巴瘤的临床特点. 癌症,
+1999, 18:570-572.
+［3］Li XQ, Li GD, Gao ZF, et al. The relative frequencies of lympho-
+ma subtypes in China: a nationwide study of 10002 cases by the
+Chinese Lymphoma Study Group. Ann Oncol, 2011, 22Suppl
+4: iv141.
+［4］Fisher RI, Gaynor ER, Dahlberg S, et al. Comparison of a stan-
+dard regimen (CHOP) with three intensive chemotherapy regi-
+mens for advanced non-Hodgkin’ s lymphoma. N Engl J Med,
+1993, 328:1002-1006.
+［5］Reyes F, Lepage E, Ganem G, et al. ACVBP versus CHOP plus
+radiotherapy for localized aggressive lymphoma. N Engl J Med,
+2005, 352:1197-1205.
+［6］Coiffier B, Thieblemont C, Van Den Neste E,et al. Long-term
+outcome of patients in the LNH- 98.5 trial, the first randomized
+study comparing rituximab-CHOP to standard CHOP chemother -
+apy in DLBCL patients: a study by the Groupe d’ Etudes des
+Lymphomes de l’ Adulte. Blood, 2010, 116:2040-2045.
+［7］Seki R, Ohshima K, Nagafuji K, et al. Rituximab in combination
+with CHOP chemotherapy for the treatment of diffuse large Bcell lymphoma in Japan: a retrospective analysis of 1,057 cases
+from Kyushu Lymphoma Study Group. Int J Hematol, 2010, 91:
+258-266.
+［8］Sehn LH, Donaldson J, Chhanabhai M, et al. Introduction of
+combined CHOP plus rituximab therapy dramatically improved
+outcome of diffuse large B-cell lymphoma in British Columbia.
+J Clin Oncol, 2005, 23:5027-5033.
+［9］Habermann TM, Weller EA, Morrison VA, et al. Rituximab-
+CHOP versus CHOP alone or with maintenance rituximab in old-
+er patients with diffuse large B- cell lymphoma. J Clin Oncol,2006, 24:3121-3127.
+［10］Tilly H, Dreyling M. ESMO Guidelines Working Group. Diffuse
+large B-cell non-Hodgkin’ s lymphoma: ESMO clinical recom-
+mendations for diagnosis, treatment and follow-up. Ann Oncol,
+2008, Suppl 2:ii67-69.
+［11］NCCN Guidelines. Non-Hodgkin’ s Lymphomas, version 2.2012
+［12］Rosenwald A, Wright G, Chan WC, et al. The use of molecular
+profiling to predict survival after chemotherapy for diffuse large-
+B-cell lymphoma. N Engl J Med, 2002, 346:1937-1947.
+［13］Wright G, Tan B, Rosenwald A, et al. A gene expression-based
+method to diagnose clinically distinct subgroups of diffuse large
+B cell lymphoma. Proc Natl Acad Sci U S A, 2003, 100:9991-
+9996.
+［14］Rosenwald A, Wright G, Leroy K, et al. Molecular diagnosis of
+primary mediastinal B cell lymphoma identifies a clinically fa-
+vorable subgroup of diffuse large B cell lymphoma related to
+Hodgkin lymphoma. J Exp Med, 2003, 198:851-862.
+［15］Savage KJ, Monti S, Kutok JL, et al. The molecular signature of
+mediastinal large B-cell lymphoma differs from that of other dif-
+fuse large B-cell lymphomas and shares features with classical
+Hodgkin lymphoma. Blood, 2003, 102:3871-3879.
+［16］Hans CP, Weisenburger DD, Greiner TC, et al. Confirmation of
+the molecular classification of diffuse large B-cell lymphoma by
+immunohistochemistry using a tissue microarray. Blood, 2004,
+103:275-282.
+［17］Ott G, Ziepert M, Klapper W , et al. Immunoblastic morphology
+but not the immunohistochemical GCB/nonGCB classifierpredicts outcome in diffuse large B- cell lymphoma in the
+RICOVER- 60trial of the DSHNHL. Blood, 2010, 116:4916-
+4925.
+［18］Huang YH, Lin HC, Lee SD. Management of chemotherapy-in-
+duced hepatitis B virus reactivation. J Chin Med Assoc, 2012,
+75:359-362.
+（收稿日期： 2013-07-01 ）
+（本文编辑： 王叶青）
+Q2xvdWRWZXJzaW9uLQo?

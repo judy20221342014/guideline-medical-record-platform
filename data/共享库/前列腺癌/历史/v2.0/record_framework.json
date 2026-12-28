@@ -1,0 +1,291 @@
+{
+  "disease": "前列腺癌",
+  "sections": [
+    {
+      "name": "主诉",
+      "items": [
+        {
+          "field": "主诉内容",
+          "type": "text",
+          "question": "主要症状",
+          "placeholder": "如：排尿困难",
+          "reason": "主诉是病历开篇，需概括最核心症状与病程，便于快速定位问题"
+        },
+        {
+          "field": "持续时间",
+          "type": "number",
+          "unit": "天",
+          "question": "持续时间",
+          "reason": "病程长短影响对疾病急慢与进展的判断"
+        }
+      ]
+    },
+    {
+      "name": "现病史",
+      "items": [
+        {
+          "field": "排尿困难",
+          "type": "yesno",
+          "question": "有无排尿困难",
+          "reason": "肿瘤或增生压迫尿道可引起排尿困难，是前列腺癌常见表现"
+        },
+        {
+          "field": "尿流中断",
+          "type": "yesno",
+          "question": "是否尿流中断",
+          "reason": "提示膀胱出口梗阻，需与前列腺增生等鉴别"
+        },
+        {
+          "field": "尿急",
+          "type": "yesno",
+          "question": "有无尿急",
+          "reason": "下尿路刺激症状，反映膀胱功能受累"
+        },
+        {
+          "field": "尿频",
+          "type": "yesno",
+          "question": "有无尿频",
+          "reason": "常见于下尿路梗阻或刺激"
+        },
+        {
+          "field": "尿痛",
+          "type": "yesno",
+          "question": "有无尿痛",
+          "reason": "提示感染或局部刺激，需鉴别"
+        },
+        {
+          "field": "血尿或血精",
+          "type": "yesno",
+          "question": "有无血尿或血精",
+          "reason": "血尿或血精可见于前列腺癌侵犯或炎症，需重视"
+        },
+        {
+          "field": "骨痛",
+          "type": "yesno",
+          "question": "有无骨痛",
+          "reason": "前列腺癌易发生骨转移，骨痛是最常见的转移症状，直接影响分期与治疗"
+        },
+        {
+          "field": "下肢水肿",
+          "type": "yesno",
+          "question": "有无下肢水肿",
+          "reason": "可由局部进展压迫髂静脉/盆腔淋巴回流、肾后性梗阻或晚期低蛋白引起，提示肿瘤负荷或并发症"
+        },
+        {
+          "field": "勃起功能障碍",
+          "type": "yesno",
+          "question": "有无勃起功能障碍",
+          "reason": "前列腺癌好发于老年男性，且与根治术、放疗、ADT 等治疗相关，影响生活质量与治疗选择"
+        },
+        {
+          "field": "PSA值",
+          "type": "number",
+          "unit": "ng/mL",
+          "question": "PSA 值",
+          "card": "PSA",
+          "reason": "PSA 是前列腺癌核心标志物，数值与动态变化决定筛查、活检与复发监测"
+        }
+      ]
+    },
+    {
+      "name": "既往史",
+      "items": [
+        {
+          "field": "高血压",
+          "type": "yesno",
+          "question": "有无高血压",
+          "reason": "高血压是常见合并症，且与去势综合征的心血管风险及治疗选择相关"
+        },
+        {
+          "field": "糖尿病",
+          "type": "yesno",
+          "question": "有无糖尿病",
+          "reason": "糖尿病影响代谢与治疗耐受性，也与去势综合征相关"
+        },
+        {
+          "field": "手术史",
+          "type": "yesno",
+          "question": "是否行根治性前列腺切除术",
+          "reason": "是否已行根治术决定后续复发监测与治疗策略"
+        },
+        {
+          "field": "放疗史",
+          "type": "yesno",
+          "question": "有无盆腔放疗史",
+          "reason": "盆腔放疗史影响局部复发判断与治疗选择"
+        },
+        {
+          "field": "内分泌治疗史",
+          "type": "yesno",
+          "question": "是否接受 ADT 内分泌治疗",
+          "card": "ADT治疗",
+          "reason": "ADT 治疗史决定是否处于去势状态，并关联去势综合征与激素敏感/去势抵抗判断"
+        }
+      ]
+    },
+    {
+      "name": "个人史 / 家族史",
+      "items": [
+        {
+          "field": "前列腺癌家族史",
+          "type": "yesno",
+          "question": "有无前列腺癌家族史",
+          "reason": "家族史提示遗传风险，影响筛查强度与基因检测建议"
+        },
+        {
+          "field": "基因检测",
+          "type": "select",
+          "question": "基因检测结果",
+          "options": [
+            "未做",
+            "BRCA1/2 阳性",
+            "HRR 阳性",
+            "阴性"
+          ],
+          "reason": "BRCA/HRR 等基因状态影响靶向治疗选择"
+        }
+      ]
+    },
+    {
+      "name": "体格检查",
+      "items": [
+        {
+          "field": "直肠指检",
+          "type": "select",
+          "question": "直肠指检发现",
+          "options": [
+            "未及结节",
+            "触及结节",
+            "质地硬",
+            "边界不清"
+          ],
+          "reason": "DRE 是前列腺癌最基础的体格检查，结节质地与范围辅助分期与活检决策"
+        }
+      ]
+    },
+    {
+      "name": "辅助检查",
+      "items": [
+        {
+          "field": "总PSA",
+          "type": "number",
+          "unit": "ng/mL",
+          "question": "总 PSA",
+          "card": "PSA",
+          "reason": "确诊与随访的核心指标"
+        },
+        {
+          "field": "游离/总PSA",
+          "type": "number",
+          "question": "游离/总 PSA 比值",
+          "card": "PSA",
+          "reason": "PSA 灰区时帮助判断活检必要性"
+        },
+        {
+          "field": "PI-RADS",
+          "type": "select",
+          "question": "mpMRI PI-RADS 评分",
+          "options": [
+            "未做",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "reason": "mpMRI 评分指导是否及何处穿刺"
+        },
+        {
+          "field": "Gleason评分",
+          "type": "text",
+          "question": "Gleason 评分",
+          "placeholder": "如 3+4=7",
+          "card": "Gleason 评分",
+          "reason": "决定肿瘤分级、危险分层与治疗"
+        },
+        {
+          "field": "ISUP分组",
+          "type": "select",
+          "question": "ISUP 分级分组",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "card": "Gleason 评分",
+          "reason": "与 Gleason 对应，是危险分层依据"
+        },
+        {
+          "field": "TNM分期",
+          "type": "text",
+          "question": "TNM 分期",
+          "placeholder": "如 T2aN0M0",
+          "card": "TNM 分期",
+          "reason": "决定局部或系统治疗与预后"
+        }
+      ]
+    },
+    {
+      "name": "初步诊断",
+      "items": [
+        {
+          "field": "病理诊断",
+          "type": "text",
+          "question": "病理诊断",
+          "placeholder": "如 前列腺腺癌",
+          "card": "Gleason 评分",
+          "reason": "病理是确诊金标准"
+        },
+        {
+          "field": "危险分层",
+          "type": "select",
+          "question": "危险分层",
+          "options": [
+            "低危",
+            "中危",
+            "高危",
+            "极高危"
+          ],
+          "card": "危险分层",
+          "reason": "分层决定主动监测、根治或联合内分泌治疗"
+        },
+        {
+          "field": "疾病状态",
+          "type": "select",
+          "question": "激素敏感 / 去势抵抗状态",
+          "options": [
+            "mHSPC",
+            "nmCRPC",
+            "mCRPC",
+            "不适用"
+          ],
+          "card": "去势抵抗",
+          "reason": "激素敏感或去势抵抗决定系统治疗路径"
+        }
+      ]
+    },
+    {
+      "name": "诊疗计划",
+      "items": [
+        {
+          "field": "治疗策略",
+          "type": "multiselect",
+          "question": "治疗策略",
+          "options": [
+            "主动监测",
+            "根治性前列腺切除术",
+            "放疗",
+            "ADT 内分泌治疗",
+            "化疗",
+            "新型内分泌治疗",
+            "靶向治疗",
+            "放射性配体治疗"
+          ],
+          "reason": "根据分期、分层与疾病状态综合制定治疗与随访"
+        }
+      ]
+    }
+  ]
+}

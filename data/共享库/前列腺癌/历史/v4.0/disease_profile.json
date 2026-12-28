@@ -1,0 +1,15 @@
+{
+  "overview": "前列腺癌是男性泌尿生殖系统常见恶性肿瘤，中国初诊转移性比例高，筛查、精准分期与分层治疗是核心。",
+  "key_concepts": [
+    "PSA筛查与灰区管理",
+    "MRI靶向穿刺活检",
+    "Gleason评分与ISUP分级",
+    "AJCC TNM分期",
+    "危险分层",
+    "胚系/体细胞基因检测",
+    "ADT与ARPI治疗",
+    "PSMA PET/CT"
+  ],
+  "diagnosis_points": "高危人群PSA筛查，PSA>4 ng/mL或DRE异常者结合MRI及PSAD/PHI评估，PI-RADS 4~5分或PSAD≥0.10等指征行穿刺活检；病理确诊腺癌并报告Gleason评分、ISUP分组、IDC-P/筛状结构及阳性针数；结合PSMA PET/CT或骨扫描完成分期。",
+  "treatment_framework": "极低危/低危可选主动监测；局限低危放疗或RP，中危放疗±短程ADT，高危放疗+长程ADT，极高危放疗+长程ADT+阿比特龙；mHSPC以ADT联合ARPI为标准，部分可三联强化；nmCRPC用ADT联合阿帕他胺/恩扎卢胺/达罗他胺；mCRPC按基因状态及既往治疗选择ARPI、PARP抑制剂、化疗、镭-223或177Lu-PSMA-617。"
+}

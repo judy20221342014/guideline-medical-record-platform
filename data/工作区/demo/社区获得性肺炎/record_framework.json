@@ -1,0 +1,636 @@
+{
+  "sections": [
+    {
+      "name": "主诉",
+      "items": [
+        {
+          "field": "主诉内容",
+          "type": "text",
+          "question": "主诉内容（如咳嗽、咳痰、发热等）",
+          "reason": "主诉是患者就诊的主要症状，社区获得性肺炎常见咳嗽、咳痰、发热，需明确核心症状以指导诊断。",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "发热伴咳嗽咳痰",
+          "placeholder": "发热伴咳嗽咳痰"
+        },
+        {
+          "field": "持续时间",
+          "type": "number",
+          "question": "症状持续时间（天）",
+          "reason": "病程长短有助于判断社区获得性肺炎的急性起病特点，并与其他慢性肺部疾病鉴别。",
+          "card": "",
+          "options": [],
+          "unit": "天",
+          "required": true,
+          "example": "5"
+        }
+      ]
+    },
+    {
+      "name": "现病史",
+      "items": [
+        {
+          "field": "发病情况",
+          "type": "textarea",
+          "question": "发病情况",
+          "reason": "时间、地点、起病缓急、前驱症状、诱因",
+          "required": true,
+          "group": "现病史基本要素",
+          "placeholder": "请记录发病时间、地点、起病缓急、前驱症状、可能的原因或诱因",
+          "example": "5 天前受凉后出现发热、咳嗽，起病较急。"
+        },
+        {
+          "field": "主要症状特点及发展变化",
+          "type": "textarea",
+          "question": "主要症状特点及发展变化",
+          "reason": "部位、性质、持续时间、程度、缓解加剧因素、演变",
+          "required": true,
+          "group": "现病史基本要素",
+          "placeholder": "按发生先后顺序描述主要症状的部位、性质、持续时间、程度、缓解或加剧因素及演变",
+          "example": "发热最高 39.2℃，伴阵发性咳嗽、黄稠痰，活动后稍感气促。"
+        },
+        {
+          "field": "伴随症状及与主症关系",
+          "type": "textarea",
+          "question": "伴随症状及与主症关系",
+          "reason": "伴随症状及其与主要症状的先后、相互关系",
+          "required": true,
+          "group": "现病史基本要素",
+          "placeholder": "记录伴随症状，并说明伴随症状与主要症状之间的相互关系",
+          "example": "发热时伴畏寒、乏力，咳嗽与胸痛无明显关联。"
+        },
+        {
+          "field": "新发咳嗽或原有咳嗽加重",
+          "type": "yesno",
+          "question": "有无新发咳嗽或原有咳嗽加重",
+          "reason": "咳嗽是社区获得性肺炎最常见的临床表现之一，新发或加重提示急性感染。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "group": "疾病重点问诊",
+          "required": false
+        },
+        {
+          "field": "咳痰",
+          "type": "yesno",
+          "question": "有无咳痰",
+          "reason": "咳痰是肺炎常见症状，痰液性状有助于病原学推测。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "group": "疾病重点问诊",
+          "required": false
+        },
+        {
+          "field": "发热",
+          "type": "yesno",
+          "question": "有无发热（体温>37.3℃）",
+          "reason": "发热是肺炎核心临床表现之一，体温>37.3℃支持诊断。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "group": "疾病重点问诊",
+          "required": true,
+          "example": "有，最高 39.2℃"
+        },
+        {
+          "field": "最高体温",
+          "type": "number",
+          "question": "最高体温（℃）",
+          "reason": "记录最高体温有助于评估感染严重程度，体温<36℃是重症次要标准之一。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "unit": "℃",
+          "group": "疾病重点问诊",
+          "required": true,
+          "example": "39.2",
+          "show_when": {
+            "section": "现病史",
+            "field": "发热",
+            "operator": "eq",
+            "value": "有"
+          }
+        },
+        {
+          "field": "呼吸困难",
+          "type": "yesno",
+          "question": "有无呼吸困难",
+          "reason": "呼吸困难提示病情较重，需评估呼吸频率和氧合，警惕重症肺炎。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "group": "疾病重点问诊",
+          "required": true,
+          "example": "无"
+        },
+        {
+          "field": "胸痛",
+          "type": "yesno",
+          "question": "有无胸痛",
+          "reason": "胸痛可能提示胸膜受累，需与肺栓塞、心肌梗死等鉴别。",
+          "card": "",
+          "options": [],
+          "group": "疾病重点问诊",
+          "required": true,
+          "example": "无"
+        },
+        {
+          "field": "意识障碍或定向障碍",
+          "type": "yesno",
+          "question": "有无意识障碍和/或定向障碍",
+          "reason": "意识障碍是重症肺炎次要标准之一，提示病情危重。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "group": "疾病重点问诊",
+          "required": false
+        },
+        {
+          "field": "低血压或休克表现",
+          "type": "yesno",
+          "question": "有无低血压需积极液体复苏或感染性休克需血管活性药",
+          "reason": "低血压需液体复苏是重症次要标准，感染性休克需血管活性药是重症主要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "group": "疾病重点问诊",
+          "required": false
+        },
+        {
+          "field": "近期抗菌药物使用",
+          "type": "yesno",
+          "question": "近期有无使用抗菌药物",
+          "reason": "影响病原学结果和初始经验性抗感染方案选择。",
+          "card": "",
+          "options": [],
+          "group": "疾病重点问诊",
+          "required": true,
+          "example": "无"
+        },
+        {
+          "field": "基础疾病",
+          "type": "multiselect",
+          "question": "有无基础疾病（慢性心肺疾病、糖尿病、免疫抑制等）",
+          "reason": "基础疾病影响病情严重程度评估和治疗方案选择。",
+          "card": "",
+          "options": [
+            "慢性阻塞性肺疾病",
+            "心力衰竭",
+            "糖尿病",
+            "慢性肝病",
+            "慢性肾病",
+            "脑血管疾病",
+            "恶性肿瘤",
+            "免疫抑制状态"
+          ],
+          "group": "疾病重点问诊",
+          "required": false,
+          "example": "2 型糖尿病"
+        }
+      ]
+    },
+    {
+      "name": "既往史",
+      "items": [
+        {
+          "field": "肺结核病史",
+          "type": "yesno",
+          "question": "有无肺结核病史或结核接触史",
+          "reason": "诊断社区获得性肺炎须排除肺结核，结核病史或接触史提示需鉴别。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "肺部肿瘤病史",
+          "type": "yesno",
+          "question": "有无肺部肿瘤病史",
+          "reason": "诊断须排除肺肿瘤，肿瘤病史提示需鉴别。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "心功能不全或肺水肿病史",
+          "type": "yesno",
+          "question": "有无心功能不全或肺水肿病史",
+          "reason": "诊断须排除肺水肿，心功能不全病史提示需鉴别。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "肺栓塞病史或静脉血栓史",
+          "type": "yesno",
+          "question": "有无肺栓塞病史或深静脉血栓史",
+          "reason": "诊断须排除肺栓塞，血栓病史提示需鉴别。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "近期住院史",
+          "type": "yesno",
+          "question": "近期（90天内）有无住院史",
+          "reason": "近期住院可能提示医疗保健相关肺炎，影响病原学和经验性治疗。",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "无"
+        },
+        {
+          "field": "抗菌药物过敏史",
+          "type": "text",
+          "question": "有无抗菌药物过敏史（具体药物）",
+          "reason": "指导抗感染药物选择，避免过敏反应。",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "无",
+          "placeholder": "无"
+        }
+      ]
+    },
+    {
+      "name": "个人史",
+      "items": [
+        {
+          "field": "吸烟史",
+          "type": "select",
+          "question": "吸烟史",
+          "reason": "吸烟是肺炎的危险因素，影响病情严重程度和预后。",
+          "card": "",
+          "options": [
+            "从不吸烟",
+            "既往吸烟",
+            "目前吸烟"
+          ],
+          "required": true,
+          "example": "从不吸烟"
+        },
+        {
+          "field": "吸烟包年",
+          "type": "number",
+          "question": "吸烟包年数（包年）",
+          "reason": "量化吸烟暴露，评估肺炎风险。",
+          "card": "",
+          "options": [],
+          "unit": "包年",
+          "required": false
+        },
+        {
+          "field": "职业或环境暴露",
+          "type": "text",
+          "question": "有无职业或环境暴露（如粉尘、有害气体）",
+          "reason": "环境暴露可能增加肺炎风险或提示特定病原体。",
+          "card": "",
+          "options": [],
+          "required": false,
+          "placeholder": "请输入规范表述"
+        }
+      ]
+    },
+    {
+      "name": "家族史",
+      "items": [
+        {
+          "field": "家族肺部疾病史",
+          "type": "text",
+          "question": "家族中有无肺部疾病史",
+          "reason": "家族史可能提示遗传易感性或共同环境暴露。",
+          "card": "",
+          "options": [],
+          "required": false,
+          "placeholder": "请输入规范表述"
+        }
+      ]
+    },
+    {
+      "name": "体格检查",
+      "items": [
+        {
+          "field": "体温",
+          "type": "number",
+          "question": "体温（℃）",
+          "reason": "发热>37.3℃是肺炎临床表现之一，体温<36℃是重症次要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "unit": "℃",
+          "required": true,
+          "example": "39.2"
+        },
+        {
+          "field": "呼吸频率",
+          "type": "number",
+          "question": "呼吸频率（次/分）",
+          "reason": "呼吸频率≥30次/分是重症肺炎次要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "unit": "次/分",
+          "required": true,
+          "example": "26"
+        },
+        {
+          "field": "血压",
+          "type": "text",
+          "question": "血压（mmHg）",
+          "reason": "低血压需积极液体复苏是重症次要标准，休克需血管活性药是主要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "required": true,
+          "example": "118/72",
+          "placeholder": "118/72"
+        },
+        {
+          "field": "肺实变体征",
+          "type": "yesno",
+          "question": "有无肺实变体征（叩诊浊音、语颤增强、支气管呼吸音）",
+          "reason": "肺实变是肺炎临床表现之一，支持诊断。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "湿啰音",
+          "type": "yesno",
+          "question": "有无湿啰音",
+          "reason": "湿啰音是肺炎常见体征，支持诊断。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "意识状态",
+          "type": "select",
+          "question": "意识状态",
+          "reason": "意识障碍和/或定向障碍是重症肺炎次要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [
+            "清醒",
+            "意识障碍",
+            "定向障碍"
+          ],
+          "required": true,
+          "example": "清醒"
+        }
+      ]
+    },
+    {
+      "name": "辅助检查",
+      "items": [
+        {
+          "field": "胸部X线新发浸润影",
+          "type": "yesno",
+          "question": "胸部X线有无新发浸润影",
+          "reason": "胸部X线新发浸润影是社区获得性肺炎诊断必备条件之一。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "胸部CT新发浸润影",
+          "type": "yesno",
+          "question": "胸部CT有无新发浸润影",
+          "reason": "CT更敏感，可发现X线未显示的浸润影，支持诊断。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "多肺叶浸润",
+          "type": "yesno",
+          "question": "影像学有无多肺叶浸润",
+          "reason": "多肺叶浸润是重症肺炎次要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "白细胞计数",
+          "type": "number",
+          "question": "外周血白细胞计数（×10⁹/L）",
+          "reason": "白细胞>10×10⁹/L或<4×10⁹/L是血象标准，白细胞<4 000/µL（仅因感染）是重症次要标准。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "unit": "×10⁹/L",
+          "required": true,
+          "example": "13.5"
+        },
+        {
+          "field": "中性粒细胞核左移",
+          "type": "yesno",
+          "question": "有无中性粒细胞核左移",
+          "reason": "核左移支持细菌感染，辅助诊断。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "血小板计数",
+          "type": "number",
+          "question": "血小板计数（/µL）",
+          "reason": "血小板<100 000/µL是重症肺炎次要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "unit": "×10⁹/L",
+          "required": true,
+          "example": "186"
+        },
+        {
+          "field": "血尿素氮",
+          "type": "number",
+          "question": "血尿素氮（mg/dL）",
+          "reason": "血尿素氮≥20 mg/dL是重症肺炎次要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "unit": "mmol/L",
+          "required": true,
+          "example": "6.8"
+        },
+        {
+          "field": "氧合指数",
+          "type": "number",
+          "question": "氧合指数（PaO2/FiO2，mmHg）",
+          "reason": "氧合指数≤250 mmHg是重症肺炎次要标准。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "unit": "mmHg",
+          "required": true,
+          "example": "320"
+        },
+        {
+          "field": "CURB-65评分",
+          "type": "number",
+          "question": "CURB-65评分（0-5分）",
+          "reason": "CURB-65评分用于评估病情严重程度和决定治疗场所，0～1分且无脓毒症可考虑单用中医。",
+          "card": "CURB-65评分",
+          "options": [],
+          "unit": "分",
+          "required": true,
+          "example": "2"
+        },
+        {
+          "field": "PSI分级",
+          "type": "select",
+          "question": "PSI分级",
+          "reason": "PSI分级用于评估病情严重程度，Ⅰ～Ⅲ级可考虑单用中医。",
+          "card": "PSI分级",
+          "options": [
+            "Ⅰ级",
+            "Ⅱ级",
+            "Ⅲ级",
+            "Ⅳ级",
+            "Ⅴ级"
+          ],
+          "required": true,
+          "example": "Ⅲ级"
+        },
+        {
+          "field": "病原学检查",
+          "type": "text",
+          "question": "病原学检查结果（痰培养、血培养、核酸检测等）",
+          "reason": "明确病原体指导目标性抗感染治疗。",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "痰培养及涂片待报",
+          "placeholder": "痰培养及涂片待报"
+        }
+      ]
+    },
+    {
+      "name": "初步诊断",
+      "items": [
+        {
+          "field": "社区获得性肺炎诊断",
+          "type": "yesno",
+          "question": "是否符合社区获得性肺炎诊断",
+          "reason": "综合社区发病、影像学新发浸润影、临床表现及排除其他疾病后确立诊断。",
+          "card": "社区获得性肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "重症肺炎",
+          "type": "yesno",
+          "question": "是否为重症肺炎",
+          "reason": "符合1项主要标准或≥3项次要标准诊断为重症肺炎，指导治疗强度。",
+          "card": "重症肺炎诊断标准",
+          "options": [],
+          "required": false
+        },
+        {
+          "field": "中医证型",
+          "type": "select",
+          "question": "中医证型",
+          "reason": "辨证论治指导中药方剂和特色疗法选择。",
+          "card": "中医证型",
+          "options": [
+            "风热袭肺证",
+            "外寒内热证",
+            "痰热壅肺证",
+            "痰浊阻肺证",
+            "气阴两虚证",
+            "邪陷正脱证",
+            "肺脾气虚证",
+            "兼腑实证"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "诊疗计划",
+      "items": [
+        {
+          "field": "治疗场所",
+          "type": "select",
+          "question": "治疗场所",
+          "reason": "根据CURB-65评分和PSI分级决定门诊、住院或ICU治疗。",
+          "card": "CURB-65评分",
+          "options": [
+            "门诊",
+            "住院",
+            "ICU"
+          ],
+          "required": false
+        },
+        {
+          "field": "西医抗感染方案",
+          "type": "text",
+          "question": "西医抗感染治疗方案",
+          "reason": "经验性抗感染治疗是CAP核心治疗，需根据病情严重程度和病原学调整。",
+          "card": "",
+          "options": [],
+          "required": false,
+          "placeholder": "请输入规范表述"
+        },
+        {
+          "field": "中医治疗策略",
+          "type": "select",
+          "question": "中医治疗策略",
+          "reason": "根据病情严重程度和中医单用条件决定中医参与方式。",
+          "card": "中医单用条件",
+          "options": [
+            "单用中医",
+            "西医规范治疗＋中医辨证",
+            "西医规范治疗基础上联合中医辨证",
+            "老年患者尽早中医辨证联合西医规范治疗"
+          ],
+          "required": false
+        },
+        {
+          "field": "中医方药",
+          "type": "text",
+          "question": "中医方药",
+          "reason": "辨证选择方剂，如银翘散、清金化痰汤等。",
+          "card": "中医证型",
+          "options": [],
+          "required": true,
+          "example": "麻杏石甘汤合千金苇茎汤加减",
+          "show_when": {
+            "section": "诊疗计划",
+            "field": "治疗路径选择",
+            "operator": "in",
+            "values": [
+              "单用中医辨证治疗",
+              "西医规范治疗＋中医辨证",
+              "西医规范治疗基础上联合中医辨证治疗"
+            ]
+          },
+          "placeholder": "麻杏石甘汤合千金苇茎汤加减"
+        },
+        {
+          "field": "中医特色疗法",
+          "type": "multiselect",
+          "question": "中医特色疗法",
+          "reason": "穴位贴敷、中药灌肠、针刺等可辅助治疗。",
+          "card": "穴位贴敷疗法",
+          "options": [
+            "穴位贴敷",
+            "中药灌肠",
+            "针刺"
+          ],
+          "required": true,
+          "example": "穴位贴敷",
+          "show_when": {
+            "section": "诊疗计划",
+            "field": "治疗路径选择",
+            "operator": "in",
+            "values": [
+              "单用中医辨证治疗",
+              "西医规范治疗＋中医辨证",
+              "西医规范治疗基础上联合中医辨证治疗"
+            ]
+          }
+        },
+        {
+          "field": "出院后中医药治疗",
+          "type": "yesno",
+          "question": "65岁以上住院患者是否计划出院后中医药辨证治疗2个月",
+          "reason": "65岁以上住院患者出院后中医药辨证治疗2个月可降低再住院率。",
+          "card": "",
+          "options": [],
+          "required": false
+        }
+      ]
+    }
+  ],
+  "template_type": "住院大病历",
+  "title": "住院大病历"
+}

@@ -1,0 +1,525 @@
+{
+  "template_type": "住院大病历",
+  "title": "住院大病历",
+  "sections": [
+    {
+      "name": "主诉",
+      "items": [
+        {
+          "field": "主诉内容",
+          "type": "text",
+          "question": "主诉内容",
+          "reason": "概括主要症状及部位",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "发现颈部淋巴结肿大伴盗汗",
+          "show_when": {},
+          "placeholder": "发现颈部淋巴结肿大伴盗汗"
+        },
+        {
+          "field": "持续时间",
+          "type": "number",
+          "question": "持续时间",
+          "reason": "明确症状持续时间",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "30",
+          "show_when": {}
+        }
+      ]
+    },
+    {
+      "name": "现病史",
+      "items": [
+        {
+          "field": "发病情况",
+          "type": "textarea",
+          "question": "发病情况",
+          "reason": "时间、地点、起病缓急、前驱症状、诱因",
+          "required": true,
+          "group": "现病史基本要素",
+          "placeholder": "请记录发病时间、地点、起病缓急、前驱症状、可能的原因或诱因"
+        },
+        {
+          "field": "主要症状特点及发展变化",
+          "type": "textarea",
+          "question": "主要症状特点及发展变化",
+          "reason": "部位、性质、持续时间、程度、缓解加剧因素、演变",
+          "required": true,
+          "group": "现病史基本要素",
+          "placeholder": "按发生先后顺序描述主要症状的部位、性质、持续时间、程度、缓解或加剧因素及演变"
+        },
+        {
+          "field": "伴随症状及与主症关系",
+          "type": "textarea",
+          "question": "伴随症状及与主症关系",
+          "reason": "伴随症状及其与主要症状的先后、相互关系",
+          "required": true,
+          "group": "现病史基本要素",
+          "placeholder": "记录伴随症状，并说明伴随症状与主要症状之间的相互关系"
+        },
+        {
+          "field": "B症状",
+          "type": "multiselect",
+          "question": "有无B症状",
+          "reason": "B症状影响分期与预后",
+          "card": "B症状",
+          "options": [
+            "发热",
+            "盗汗",
+            "体重下降",
+            "无"
+          ],
+          "required": true,
+          "example": "盗汗、体重下降",
+          "show_when": {},
+          "group": "疾病重点问诊"
+        },
+        {
+          "field": "淋巴结肿大部位",
+          "type": "multiselect",
+          "question": "淋巴结肿大部位",
+          "reason": "明确受累范围及分期",
+          "card": "",
+          "options": [
+            "颈部",
+            "锁骨上",
+            "腋窝",
+            "腹股沟",
+            "纵隔",
+            "腹膜后",
+            "其他"
+          ],
+          "required": true,
+          "example": "颈部、锁骨上",
+          "show_when": {},
+          "group": "疾病重点问诊"
+        },
+        {
+          "field": "结外受累症状",
+          "type": "multiselect",
+          "question": "有无结外受累症状",
+          "reason": "结外受累影响分期及CNS预防",
+          "card": "",
+          "options": [
+            "胃肠道症状",
+            "骨痛",
+            "皮肤肿块",
+            "鼻塞/鼻出血",
+            "睾丸肿块",
+            "乳腺肿块",
+            "无"
+          ],
+          "required": true,
+          "example": "骨痛",
+          "show_when": {},
+          "group": "疾病重点问诊"
+        },
+        {
+          "field": "体能状态",
+          "type": "select",
+          "question": "ECOG体能状态",
+          "reason": "ECOG≥2为IPI不良因素",
+          "card": "IPI评分",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "required": true,
+          "example": "1",
+          "show_when": {},
+          "group": "疾病重点问诊"
+        },
+        {
+          "field": "既往治疗",
+          "type": "text",
+          "question": "既往治疗经过",
+          "reason": "了解是否初治或复发难治",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "未治疗",
+          "show_when": {},
+          "group": "疾病重点问诊",
+          "placeholder": "未治疗"
+        }
+      ]
+    },
+    {
+      "name": "既往史",
+      "items": [
+        {
+          "field": "HBV感染史",
+          "type": "yesno",
+          "question": "有无HBV感染史",
+          "reason": "利妥昔单抗前须查HBV并抗病毒",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "无",
+          "show_when": {}
+        },
+        {
+          "field": "HBV抗病毒治疗",
+          "type": "yesno",
+          "question": "是否正在抗病毒治疗",
+          "reason": "阳性者需测病毒载量并抗病毒",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "否",
+          "show_when": {
+            "section": "既往史",
+            "field": "HBV感染史",
+            "operator": "eq",
+            "value": "有"
+          }
+        },
+        {
+          "field": "心脏病史",
+          "type": "yesno",
+          "question": "有无心脏病史",
+          "reason": "心功能不全者慎用阿霉素",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "无",
+          "show_when": {}
+        },
+        {
+          "field": "自身免疫病及免疫抑制史",
+          "type": "yesno",
+          "question": "有无免疫抑制史",
+          "reason": "免疫抑制状态与淋巴瘤相关",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无",
+          "show_when": {}
+        }
+      ]
+    },
+    {
+      "name": "个人史",
+      "items": [
+        {
+          "field": "吸烟饮酒史",
+          "type": "text",
+          "question": "吸烟饮酒史",
+          "reason": "了解一般危险因素",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无吸烟饮酒",
+          "show_when": {},
+          "placeholder": "无吸烟饮酒"
+        }
+      ]
+    },
+    {
+      "name": "家族史",
+      "items": [
+        {
+          "field": "家族肿瘤史",
+          "type": "yesno",
+          "question": "有无家族肿瘤史",
+          "reason": "家族史辅助评估风险",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无",
+          "show_when": {}
+        }
+      ]
+    },
+    {
+      "name": "体格检查",
+      "items": [
+        {
+          "field": "浅表淋巴结",
+          "type": "text",
+          "question": "浅表淋巴结检查",
+          "reason": "明确肿大部位、大小、质地",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "右颈部可及3cm×2cm肿块，质韧，无压痛，活动度可。",
+          "show_when": {},
+          "placeholder": "右颈部可及3cm×2cm肿块，质韧，无压痛，活动度可。"
+        },
+        {
+          "field": "肝脾肿大",
+          "type": "yesno",
+          "question": "有无肝脾肿大",
+          "reason": "肝脾受累提示分期较晚",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "无",
+          "show_when": {}
+        },
+        {
+          "field": "体温",
+          "type": "number",
+          "question": "体温",
+          "reason": "发热为B症状之一",
+          "card": "B症状",
+          "options": [],
+          "required": false,
+          "example": "36.8",
+          "show_when": {}
+        }
+      ]
+    },
+    {
+      "name": "辅助检查",
+      "items": [
+        {
+          "field": "淋巴结活检病理",
+          "type": "text",
+          "question": "淋巴结活检病理结果",
+          "reason": "确诊DLBCL的金标准",
+          "card": "DLBCL诊断",
+          "options": [],
+          "required": true,
+          "example": "（右颈部淋巴结）弥漫大B细胞淋巴瘤",
+          "show_when": {},
+          "placeholder": "（右颈部淋巴结）弥漫大B细胞淋巴瘤"
+        },
+        {
+          "field": "免疫组化套餐",
+          "type": "text",
+          "question": "免疫组化结果",
+          "reason": "必检CD20、CD3、CD5、CD10、BCL-2、BCL-6、GCET1、FOXP1、IRF4/MUM1、Ki-67、CD21",
+          "card": "免疫组化套餐",
+          "options": [],
+          "required": true,
+          "example": "CD20+、CD10+、BCL-6+、MUM1-、Ki-67 80%",
+          "show_when": {},
+          "placeholder": "CD20+、CD10+、BCL-6+、MUM1-、Ki-67 80%"
+        },
+        {
+          "field": "免疫组化分型",
+          "type": "select",
+          "question": "免疫组化分型",
+          "reason": "GCB与nonGCB亚型影响预后",
+          "card": "GCB亚型",
+          "options": [
+            "GCB",
+            "nonGCB",
+            "未分型"
+          ],
+          "required": true,
+          "example": "GCB",
+          "show_when": {}
+        },
+        {
+          "field": "Ann Arbor分期",
+          "type": "select",
+          "question": "Ann Arbor分期",
+          "reason": "分期决定治疗策略",
+          "card": "Ann Arbor分期",
+          "options": [
+            "Ⅰ期",
+            "Ⅱ期",
+            "Ⅲ期",
+            "Ⅳ期"
+          ],
+          "required": true,
+          "example": "Ⅱ期",
+          "show_when": {}
+        },
+        {
+          "field": "IPI评分",
+          "type": "select",
+          "question": "IPI评分",
+          "reason": "IPI分层指导治疗与预后",
+          "card": "IPI评分",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "required": true,
+          "example": "2",
+          "show_when": {}
+        },
+        {
+          "field": "LDH",
+          "type": "number",
+          "question": "LDH水平",
+          "reason": "LDH>正常值上限为IPI不良因素",
+          "card": "LDH",
+          "options": [],
+          "required": true,
+          "example": "320",
+          "show_when": {},
+          "unit": "U/L"
+        },
+        {
+          "field": "骨髓穿刺活检",
+          "type": "text",
+          "question": "骨髓穿刺活检结果",
+          "reason": "治疗前均应骨髓穿刺和活检",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "骨髓未见淋巴瘤累及",
+          "show_when": {},
+          "placeholder": "骨髓未见淋巴瘤累及"
+        },
+        {
+          "field": "HBV血清学及DNA",
+          "type": "text",
+          "question": "HBV血清学及DNA",
+          "reason": "利妥昔单抗前须查HBV并抗病毒",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "HBsAg阴性，HBV DNA未检出",
+          "show_when": {},
+          "placeholder": "HBsAg阴性，HBV DNA未检出"
+        },
+        {
+          "field": "PET-CT",
+          "type": "text",
+          "question": "PET-CT结果",
+          "reason": "建议PET-CT用于分期和疗效评估",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "右颈部及纵隔多发高代谢淋巴结",
+          "show_when": {},
+          "placeholder": "右颈部及纵隔多发高代谢淋巴结"
+        }
+      ]
+    },
+    {
+      "name": "初步诊断",
+      "items": [
+        {
+          "field": "主要诊断",
+          "type": "text",
+          "question": "主要诊断",
+          "reason": "明确疾病类型及分期",
+          "card": "DLBCL诊断",
+          "options": [],
+          "required": true,
+          "example": "弥漫大B细胞淋巴瘤（GCB型，Ann Arbor Ⅱ期，IPI 2分）",
+          "show_when": {},
+          "placeholder": "弥漫大B细胞淋巴瘤（GCB型，Ann Arbor Ⅱ期，IPI 2分）"
+        },
+        {
+          "field": "并发症诊断",
+          "type": "text",
+          "question": "并发症诊断",
+          "reason": "记录合并症",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无",
+          "show_when": {},
+          "placeholder": "无"
+        }
+      ]
+    },
+    {
+      "name": "诊疗计划",
+      "items": [
+        {
+          "field": "一线化疗方案",
+          "type": "select",
+          "question": "一线化疗方案",
+          "reason": "R-CHOP21为1类推荐",
+          "card": "R-CHOP21方案",
+          "options": [
+            "R-CHOP21",
+            "R-剂量调整EPOCH",
+            "R-miniCHOP21",
+            "R-CEOP",
+            "R-CDOP"
+          ],
+          "required": true,
+          "example": "R-CHOP21",
+          "show_when": {}
+        },
+        {
+          "field": "化疗疗程数",
+          "type": "select",
+          "question": "化疗疗程数",
+          "reason": "低危6~8疗程，aaIPI 0分可6疗程",
+          "card": "",
+          "options": [
+            "6",
+            "8"
+          ],
+          "required": true,
+          "example": "6",
+          "show_when": {}
+        },
+        {
+          "field": "CNS预防",
+          "type": "yesno",
+          "question": "是否需要CNS预防",
+          "reason": "中高危、高危尤其>1处结外累及或LDH升高者必需",
+          "card": "LDH",
+          "options": [],
+          "required": true,
+          "example": "是",
+          "show_when": {}
+        },
+        {
+          "field": "CNS预防方式",
+          "type": "select",
+          "question": "CNS预防方式",
+          "reason": "鞘内MTX±Ara-C或大剂量MTX静滴",
+          "card": "",
+          "options": [
+            "鞘内MTX±Ara-C",
+            "大剂量MTX静滴",
+            "两者联合"
+          ],
+          "required": false,
+          "example": "鞘内MTX±Ara-C",
+          "show_when": {
+            "section": "诊疗计划",
+            "field": "CNS预防",
+            "operator": "eq",
+            "value": "是"
+          }
+        },
+        {
+          "field": "HBV抗病毒",
+          "type": "yesno",
+          "question": "是否需要HBV抗病毒",
+          "reason": "HBsAg阳性者测病毒载量并抗病毒",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "否",
+          "show_when": {}
+        },
+        {
+          "field": "疗效评估",
+          "type": "text",
+          "question": "疗效评估计划",
+          "reason": "治疗完成后8周评估，中期PET/CT可考虑2~4疗程后",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "2~4疗程后中期PET/CT，治疗完成后8周评估疗效",
+          "show_when": {},
+          "placeholder": "2~4疗程后中期PET/CT，治疗完成后8周评估疗效"
+        }
+      ]
+    }
+  ]
+}

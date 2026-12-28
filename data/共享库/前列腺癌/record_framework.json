@@ -1,0 +1,568 @@
+{
+  "sections": [
+    {
+      "name": "主诉",
+      "items": [
+        {
+          "field": "主诉内容",
+          "type": "text",
+          "question": "主诉症状",
+          "reason": "概括就诊主要原因",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "持续时间",
+          "type": "number",
+          "question": "症状持续天数",
+          "reason": "评估病程长短",
+          "card": "",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "现病史",
+      "items": [
+        {
+          "field": "排尿困难",
+          "type": "yesno",
+          "question": "有无排尿困难",
+          "reason": "评估下尿路梗阻症状",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "血尿",
+          "type": "yesno",
+          "question": "有无血尿",
+          "reason": "提示肿瘤侵犯尿路可能",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "骨痛",
+          "type": "yesno",
+          "question": "有无骨痛",
+          "reason": "筛查骨转移相关症状",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "PSA检测值",
+          "type": "number",
+          "question": "最近PSA值(ng/mL)",
+          "reason": "核心肿瘤标志物基线",
+          "card": "PSA筛查",
+          "options": []
+        },
+        {
+          "field": "PSA检测时间",
+          "type": "text",
+          "question": "PSA检测日期",
+          "reason": "判断结果时效性",
+          "card": "PSA筛查",
+          "options": []
+        },
+        {
+          "field": "既往穿刺",
+          "type": "yesno",
+          "question": "是否曾行前列腺穿刺",
+          "reason": "了解诊断经过及病理",
+          "card": "前列腺穿刺活检",
+          "options": []
+        },
+        {
+          "field": "尿频",
+          "type": "yesno",
+          "question": "有无尿频",
+          "reason": "下尿路症状，前列腺癌常见",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "尿急",
+          "type": "yesno",
+          "question": "有无尿急",
+          "reason": "下尿路刺激症状",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "尿痛",
+          "type": "yesno",
+          "question": "有无尿痛",
+          "reason": "需鉴别感染或局部刺激",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "尿线变细",
+          "type": "yesno",
+          "question": "尿线是否变细",
+          "reason": "尿道受压可致尿流变细",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "尿流中断",
+          "type": "yesno",
+          "question": "是否尿流中断",
+          "reason": "膀胱出口梗阻表现",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "排尿不尽感",
+          "type": "yesno",
+          "question": "有无排尿不尽感",
+          "reason": "膀胱排空功能受损",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "尿潴留",
+          "type": "yesno",
+          "question": "有无尿潴留",
+          "reason": "梗阻加重可致急性尿潴留",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "夜尿增多",
+          "type": "yesno",
+          "question": "有无夜尿增多",
+          "reason": "下尿路刺激/梗阻常见表现",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "血精",
+          "type": "yesno",
+          "question": "有无血精",
+          "reason": "精囊或前列腺受累可致血精",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "下肢水肿",
+          "type": "yesno",
+          "question": "有无下肢水肿",
+          "reason": "局部压迫或晚期低蛋白可致",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "勃起功能障碍",
+          "type": "yesno",
+          "question": "有无勃起功能障碍",
+          "reason": "与疾病及治疗相关，影响生活质量",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "体重下降",
+          "type": "yesno",
+          "question": "有无体重下降",
+          "reason": "提示肿瘤负荷或晚期消耗",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "乏力",
+          "type": "yesno",
+          "question": "有无乏力",
+          "reason": "全身消耗或内分泌治疗相关",
+          "card": "",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "既往史",
+      "items": [
+        {
+          "field": "前列腺癌家族史",
+          "type": "yesno",
+          "question": "一级亲属有无前列腺癌",
+          "reason": "评估遗传风险",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "其他肿瘤家族史",
+          "type": "yesno",
+          "question": "有无乳腺卵巢等肿瘤家族史",
+          "reason": "提示HRR或林奇综合征",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "BRCA基因突变",
+          "type": "yesno",
+          "question": "是否携带BRCA等致病变异",
+          "reason": "高危筛查及治疗选择",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "内分泌治疗史",
+          "type": "yesno",
+          "question": "是否用过ADT或ARPI",
+          "reason": "判断治疗阶段及耐药",
+          "card": "ADT治疗",
+          "options": []
+        },
+        {
+          "field": "手术史",
+          "type": "yesno",
+          "question": "有无前列腺手术史",
+          "reason": "影响放疗及手术决策",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "合并症",
+          "type": "multiselect",
+          "question": "有无心血管等合并症",
+          "reason": "评估治疗耐受性",
+          "card": "",
+          "options": [
+            "心血管疾病",
+            "糖尿病",
+            "慢性肾病",
+            "其他"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "个人史家族史",
+      "items": [
+        {
+          "field": "年龄",
+          "type": "number",
+          "question": "患者年龄(岁)",
+          "reason": "年龄是筛查与预后因素",
+          "card": "PSA筛查",
+          "options": []
+        },
+        {
+          "field": "种族",
+          "type": "select",
+          "question": "种族",
+          "reason": "非洲血统风险更高",
+          "card": "",
+          "options": [
+            "汉族",
+            "非洲裔",
+            "其他"
+          ]
+        },
+        {
+          "field": "吸烟",
+          "type": "yesno",
+          "question": "是否吸烟",
+          "reason": "评估围手术期风险",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "饮酒",
+          "type": "yesno",
+          "question": "是否饮酒",
+          "reason": "影响手术出血及愈合",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "家族肿瘤史",
+          "type": "text",
+          "question": "家族肿瘤史简述",
+          "reason": "指导遗传咨询",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "中草药使用",
+          "type": "yesno",
+          "question": "是否使用中草药或补充剂",
+          "reason": "评估药物相互作用",
+          "card": "",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "体格检查",
+      "items": [
+        {
+          "field": "DRE结果",
+          "type": "select",
+          "question": "直肠指检结果",
+          "reason": "发现可疑结节",
+          "card": "",
+          "options": [
+            "正常",
+            "可疑结节",
+            "质硬",
+            "未查"
+          ]
+        },
+        {
+          "field": "盆腔淋巴结",
+          "type": "yesno",
+          "question": "盆腔淋巴结是否肿大",
+          "reason": "评估区域转移",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "骨压痛",
+          "type": "yesno",
+          "question": "有无骨压痛",
+          "reason": "提示骨转移可能",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "下肢水肿",
+          "type": "yesno",
+          "question": "有无下肢水肿",
+          "reason": "提示淋巴结压迫",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "神经功能",
+          "type": "yesno",
+          "question": "有无下肢肌力感觉异常",
+          "reason": "警惕脊髓压迫",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "ECOG评分",
+          "type": "select",
+          "question": "ECOG体能评分",
+          "reason": "评估治疗耐受性",
+          "card": "",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "辅助检查",
+      "items": [
+        {
+          "field": "PSA",
+          "type": "number",
+          "question": "血清tPSA(ng/mL)",
+          "reason": "诊断与危险分层核心",
+          "card": "PSA筛查",
+          "options": []
+        },
+        {
+          "field": "fPSA/tPSA",
+          "type": "number",
+          "question": "fPSA/tPSA比值",
+          "reason": "灰区鉴别诊断",
+          "card": "PSA灰区",
+          "options": []
+        },
+        {
+          "field": "PSAD",
+          "type": "number",
+          "question": "PSA密度(ng/mL/cm³)",
+          "reason": "决定是否穿刺",
+          "card": "PSA灰区",
+          "options": []
+        },
+        {
+          "field": "MRI PI-RADS",
+          "type": "select",
+          "question": "MRI PI-RADS评分",
+          "reason": "指导靶向穿刺",
+          "card": "前列腺穿刺活检",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "未查"
+          ]
+        },
+        {
+          "field": "穿刺病理Gleason",
+          "type": "text",
+          "question": "穿刺Gleason评分",
+          "reason": "确诊及分级依据",
+          "card": "Gleason评分",
+          "options": []
+        },
+        {
+          "field": "骨扫描",
+          "type": "select",
+          "question": "骨扫描结果",
+          "reason": "评估骨转移",
+          "card": "",
+          "options": [
+            "阴性",
+            "阳性",
+            "未查"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "初步诊断",
+      "items": [
+        {
+          "field": "诊断",
+          "type": "text",
+          "question": "初步诊断",
+          "reason": "明确疾病及分期",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "危险分层",
+          "type": "select",
+          "question": "危险分层",
+          "reason": "决定治疗策略",
+          "card": "危险分层",
+          "options": [
+            "极低危",
+            "低危",
+            "中危",
+            "高危",
+            "极高危",
+            "转移性"
+          ]
+        },
+        {
+          "field": "临床分期",
+          "type": "text",
+          "question": "cTNM分期",
+          "reason": "指导局部与全身治疗",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "ISUP分组",
+          "type": "select",
+          "question": "ISUP分组",
+          "reason": "病理分级核心指标",
+          "card": "Gleason评分",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "field": "转移状态",
+          "type": "select",
+          "question": "转移状态",
+          "reason": "区分局限与转移",
+          "card": "",
+          "options": [
+            "局限",
+            "局部晚期",
+            "寡转移",
+            "广泛转移"
+          ]
+        },
+        {
+          "field": "基因检测",
+          "type": "yesno",
+          "question": "是否需基因检测",
+          "reason": "指导靶向及遗传咨询",
+          "card": "",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "诊疗计划",
+      "items": [
+        {
+          "field": "治疗策略",
+          "type": "select",
+          "question": "主要治疗策略",
+          "reason": "制定个体化方案",
+          "card": "",
+          "options": [
+            "主动监测",
+            "根治性手术",
+            "根治性放疗",
+            "ADT联合ARPI",
+            "化疗",
+            "姑息治疗"
+          ]
+        },
+        {
+          "field": "ADT方案",
+          "type": "select",
+          "question": "ADT药物选择",
+          "reason": "去势治疗基础",
+          "card": "ADT治疗",
+          "options": [
+            "LHRH激动剂",
+            "LHRH拮抗剂",
+            "手术去势",
+            "不适用"
+          ]
+        },
+        {
+          "field": "ARPI选择",
+          "type": "select",
+          "question": "ARPI药物",
+          "reason": "强化内分泌治疗",
+          "card": "ADT治疗",
+          "options": [
+            "阿比特龙",
+            "恩扎卢胺",
+            "阿帕他胺",
+            "达罗他胺",
+            "瑞维鲁胺",
+            "不适用"
+          ]
+        },
+        {
+          "field": "放疗计划",
+          "type": "text",
+          "question": "放疗部位与剂量",
+          "reason": "明确放疗方案",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "随访计划",
+          "type": "text",
+          "question": "PSA及影像随访计划",
+          "reason": "监测疗效与复发",
+          "card": "",
+          "options": []
+        },
+        {
+          "field": "遗传咨询",
+          "type": "yesno",
+          "question": "是否安排遗传咨询",
+          "reason": "基因检测前置流程",
+          "card": "",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

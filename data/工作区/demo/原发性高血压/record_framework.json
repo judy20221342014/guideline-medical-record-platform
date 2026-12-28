@@ -1,0 +1,652 @@
+{
+  "template_type": "住院大病历",
+  "title": "住院大病历",
+  "sections": [
+    {
+      "name": "主诉",
+      "items": [
+        {
+          "field": "主诉内容",
+          "type": "text",
+          "question": "主诉内容",
+          "reason": "概括主要症状及持续时间",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "发现血压升高3年，头晕1周",
+          "show_when": {},
+          "placeholder": "发现血压升高3年，头晕1周"
+        },
+        {
+          "field": "持续时间",
+          "type": "number",
+          "question": "持续时间（天）",
+          "reason": "记录主诉持续时间",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "3",
+          "show_when": {}
+        }
+      ]
+    },
+    {
+      "name": "现病史",
+      "items": [
+        {
+          "field": "发病情况",
+          "type": "textarea",
+          "question": "发病情况",
+          "reason": "时间、地点、起病缓急、前驱症状、诱因",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "3年前体检发现血压升高，最高160/100 mmHg，无明显诱因。",
+          "show_when": {},
+          "group": "现病史基本要素",
+          "placeholder": "请记录发病时间、地点、起病缓急、前驱症状、可能的原因或诱因"
+        },
+        {
+          "field": "主要症状特点及发展变化",
+          "type": "textarea",
+          "question": "主要症状特点及发展变化",
+          "reason": "部位、性质、持续时间、程度、缓解加剧因素、演变",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "头晕呈持续性，晨起明显，劳累后加重，休息后稍缓解。",
+          "show_when": {},
+          "group": "现病史基本要素",
+          "placeholder": "按发生先后顺序描述主要症状的部位、性质、持续时间、程度、缓解或加剧因素及演变"
+        },
+        {
+          "field": "伴随症状及与主症关系",
+          "type": "textarea",
+          "question": "伴随症状及与主症关系",
+          "reason": "伴随症状及其与主要症状的先后、相互关系",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "伴心悸，与头晕同时出现，无胸痛、视物模糊。",
+          "show_when": {},
+          "group": "现病史基本要素",
+          "placeholder": "记录伴随症状，并说明伴随症状与主要症状之间的相互关系"
+        },
+        {
+          "field": "血压最高值及测量情况",
+          "type": "text",
+          "question": "血压最高值及测量情况",
+          "reason": "了解血压水平及测量方式",
+          "card": "高血压诊断界值",
+          "options": [],
+          "required": true,
+          "example": "最高160/100 mmHg，家庭自测多次。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.5 血压分类与心血管危险分层 要点4",
+              "quote": "在未使用降压药的情况下,诊室血压≥140/90 mmHg;或家庭血压≥135/85 mmHg;或24 h动态血压≥130/80 mmHg",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "group": "疾病重点问诊",
+          "placeholder": "最高160/100 mmHg，家庭自测多次。"
+        },
+        {
+          "field": "降压药使用情况",
+          "type": "text",
+          "question": "降压药使用情况",
+          "reason": "了解治疗史及依从性",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "服用氨氯地平5 mg qd，血压控制不佳。",
+          "show_when": {},
+          "group": "疾病重点问诊",
+          "placeholder": "服用氨氯地平5 mg qd，血压控制不佳。"
+        },
+        {
+          "field": "继发性高血压线索",
+          "type": "yesno",
+          "question": "有无继发性高血压线索",
+          "reason": "排查继发性高血压",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无阵发性头痛、心悸、多汗。",
+          "show_when": {},
+          "group": "疾病重点问诊"
+        },
+        {
+          "field": "靶器官损害症状",
+          "type": "yesno",
+          "question": "有无靶器官损害症状",
+          "reason": "评估心脑肾受累",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无胸痛、气促、夜尿增多。",
+          "show_when": {},
+          "group": "疾病重点问诊"
+        },
+        {
+          "field": "生活方式及心理社会因素",
+          "type": "text",
+          "question": "生活方式及心理社会因素",
+          "reason": "了解危险因素",
+          "card": "治疗性生活方式干预",
+          "options": [],
+          "required": false,
+          "example": "高盐饮食，吸烟20年，工作压力大。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "要点1 我国人群高血压流行及防控现状",
+              "quote": "高钠、低钾膳食,超重和肥胖,吸烟,过量饮酒,心理社会因素等是我国人群重要的高血压危险因素。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "group": "疾病重点问诊",
+          "placeholder": "高盐饮食，吸烟20年，工作压力大。"
+        }
+      ]
+    },
+    {
+      "name": "既往史",
+      "items": [
+        {
+          "field": "高血压病史",
+          "type": "yesno",
+          "question": "既往有无高血压史",
+          "reason": "确认既往诊断及用药",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "有高血压史3年，现服氨氯地平。",
+          "show_when": {}
+        },
+        {
+          "field": "糖尿病史",
+          "type": "yesno",
+          "question": "有无糖尿病史",
+          "reason": "评估心血管风险",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无糖尿病史。",
+          "show_when": {}
+        },
+        {
+          "field": "心脑血管病史",
+          "type": "yesno",
+          "question": "有无心脑血管病史",
+          "reason": "评估靶器官损害",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无冠心病、脑卒中史。",
+          "show_when": {}
+        },
+        {
+          "field": "肾脏疾病史",
+          "type": "yesno",
+          "question": "有无肾脏疾病史",
+          "reason": "评估肾损害及继发因素",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无慢性肾病史。",
+          "show_when": {}
+        },
+        {
+          "field": "药物过敏史",
+          "type": "text",
+          "question": "药物过敏史",
+          "reason": "指导用药安全",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无药物过敏史。",
+          "show_when": {},
+          "placeholder": "无药物过敏史。"
+        }
+      ]
+    },
+    {
+      "name": "个人史",
+      "items": [
+        {
+          "field": "吸烟史",
+          "type": "text",
+          "question": "吸烟史",
+          "reason": "高血压危险因素",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "吸烟20年，每日10支。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "要点1 我国人群高血压流行及防控现状",
+              "quote": "高钠、低钾膳食,超重和肥胖,吸烟,过量饮酒,心理社会因素等是我国人群重要的高血压危险因素。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "吸烟20年，每日10支。"
+        },
+        {
+          "field": "饮酒史",
+          "type": "text",
+          "question": "饮酒史",
+          "reason": "高血压危险因素",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "饮酒10年，每日白酒100 ml。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "要点1 我国人群高血压流行及防控现状",
+              "quote": "高钠、低钾膳食,超重和肥胖,吸烟,过量饮酒,心理社会因素等是我国人群重要的高血压危险因素。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "饮酒10年，每日白酒100 ml。"
+        },
+        {
+          "field": "膳食盐摄入",
+          "type": "select",
+          "question": "膳食盐摄入情况",
+          "reason": "评估钠盐摄入",
+          "card": "治疗性生活方式干预",
+          "options": [
+            "低盐",
+            "中等",
+            "高盐"
+          ],
+          "required": false,
+          "example": "高盐饮食。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "要点5D 治疗性生活方式干预",
+              "quote": "建议钠的摄入量<2 g/d(氯化钠5 g/d)",
+              "url": "",
+              "quote_matched": true
+            }
+          ]
+        },
+        {
+          "field": "心理社会因素",
+          "type": "text",
+          "question": "心理社会因素",
+          "reason": "评估精神压力",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "工作压力大，长期焦虑。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "要点1 我国人群高血压流行及防控现状",
+              "quote": "高钠、低钾膳食,超重和肥胖,吸烟,过量饮酒,心理社会因素等是我国人群重要的高血压危险因素。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "工作压力大，长期焦虑。"
+        }
+      ]
+    },
+    {
+      "name": "家族史",
+      "items": [
+        {
+          "field": "高血压家族史",
+          "type": "yesno",
+          "question": "有无高血压家族史",
+          "reason": "评估遗传风险",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "父亲有高血压史。",
+          "show_when": {}
+        },
+        {
+          "field": "早发心血管病家族史",
+          "type": "yesno",
+          "question": "有无早发心血管病家族史",
+          "reason": "评估遗传风险",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "无早发心血管病家族史。",
+          "show_when": {}
+        }
+      ]
+    },
+    {
+      "name": "体格检查",
+      "items": [
+        {
+          "field": "血压",
+          "type": "text",
+          "question": "血压",
+          "reason": "核心体征",
+          "card": "高血压诊断界值",
+          "options": [],
+          "required": true,
+          "example": "160/100 mmHg。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.2 体格检查",
+              "quote": "测量血压(详见“3 血压测量”部分),测量脉率,测量体重指数、腰围及臀围。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "160/100 mmHg。"
+        },
+        {
+          "field": "脉率",
+          "type": "number",
+          "question": "脉率（次/分）",
+          "reason": "评估心率",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "80",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.2 体格检查",
+              "quote": "测量血压(详见“3 血压测量”部分),测量脉率,测量体重指数、腰围及臀围。",
+              "url": "",
+              "quote_matched": true
+            }
+          ]
+        },
+        {
+          "field": "体重指数",
+          "type": "number",
+          "question": "体重指数（kg/m²）",
+          "reason": "评估超重肥胖",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "26",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.2 体格检查",
+              "quote": "测量血压(详见“3 血压测量”部分),测量脉率,测量体重指数、腰围及臀围。",
+              "url": "",
+              "quote_matched": true
+            }
+          ]
+        },
+        {
+          "field": "腰围",
+          "type": "number",
+          "question": "腰围（cm）",
+          "reason": "评估腹型肥胖",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "92",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.2 体格检查",
+              "quote": "测量血压(详见“3 血压测量”部分),测量脉率,测量体重指数、腰围及臀围。",
+              "url": "",
+              "quote_matched": true
+            }
+          ]
+        },
+        {
+          "field": "双侧上肢血压",
+          "type": "text",
+          "question": "双侧上肢血压",
+          "reason": "首诊需测两侧",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "左160/100 mmHg，右158/98 mmHg。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "要点3A 静息状态下血压测量步骤",
+              "quote": "首诊时测量两侧上臂血压,以血压读数较高的一侧作为测量血压的上臂(Ⅰ,B)。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "左160/100 mmHg，右158/98 mmHg。"
+        }
+      ]
+    },
+    {
+      "name": "辅助检查",
+      "items": [
+        {
+          "field": "血生化",
+          "type": "text",
+          "question": "血生化",
+          "reason": "评估电解质、血糖、血脂、尿酸、肌酐",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "血钾4.0 mmol/L，肌酐80 μmol/L。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.3 实验室检查",
+              "quote": "基本项目:血生化(血钾、钠、空腹血糖、血脂、尿酸和肌酐)、血常规、尿液分析(尿蛋白、尿糖和尿沉渣镜检)、心电图等。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "血钾4.0 mmol/L，肌酐80 μmol/L。"
+        },
+        {
+          "field": "血常规",
+          "type": "text",
+          "question": "血常规",
+          "reason": "基本检查",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "血红蛋白140 g/L。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.3 实验室检查",
+              "quote": "基本项目:血生化(血钾、钠、空腹血糖、血脂、尿酸和肌酐)、血常规、尿液分析(尿蛋白、尿糖和尿沉渣镜检)、心电图等。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "血红蛋白140 g/L。"
+        },
+        {
+          "field": "尿液分析",
+          "type": "text",
+          "question": "尿液分析",
+          "reason": "评估肾损害",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "尿蛋白阴性。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.3 实验室检查",
+              "quote": "基本项目:血生化(血钾、钠、空腹血糖、血脂、尿酸和肌酐)、血常规、尿液分析(尿蛋白、尿糖和尿沉渣镜检)、心电图等。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "尿蛋白阴性。"
+        },
+        {
+          "field": "心电图",
+          "type": "text",
+          "question": "心电图",
+          "reason": "评估心脏受累",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "窦性心律，左室高电压。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "4.3 实验室检查",
+              "quote": "基本项目:血生化(血钾、钠、空腹血糖、血脂、尿酸和肌酐)、血常规、尿液分析(尿蛋白、尿糖和尿沉渣镜检)、心电图等。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "窦性心律，左室高电压。"
+        },
+        {
+          "field": "动态血压监测",
+          "type": "text",
+          "question": "动态血压监测",
+          "reason": "评估血压节律",
+          "card": "动态血压监测",
+          "options": [],
+          "required": false,
+          "example": "24 h平均血压145/90 mmHg。",
+          "show_when": {},
+          "placeholder": "24 h平均血压145/90 mmHg。"
+        }
+      ]
+    },
+    {
+      "name": "初步诊断",
+      "items": [
+        {
+          "field": "初步诊断",
+          "type": "text",
+          "question": "初步诊断",
+          "reason": "明确诊断及分级",
+          "card": "",
+          "options": [],
+          "required": true,
+          "example": "原发性高血压2级（高危）。",
+          "show_when": {},
+          "placeholder": "原发性高血压2级（高危）。"
+        }
+      ]
+    },
+    {
+      "name": "诊疗计划",
+      "items": [
+        {
+          "field": "生活方式干预",
+          "type": "text",
+          "question": "生活方式干预",
+          "reason": "所有患者均应干预",
+          "card": "治疗性生活方式干预",
+          "options": [],
+          "required": true,
+          "example": "限盐<5 g/d，戒烟限酒，控制体重。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "5.2.1 治疗性生活方式干预",
+              "quote": "所有高血压患者均应进行治疗性生活方式干预。",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "限盐<5 g/d，戒烟限酒，控制体重。"
+        },
+        {
+          "field": "降压药物治疗",
+          "type": "text",
+          "question": "降压药物治疗",
+          "reason": "制定用药方案",
+          "card": "联合降压治疗",
+          "options": [],
+          "required": true,
+          "example": "氨氯地平5 mg qd，必要时联合ARB。",
+          "show_when": {},
+          "sources": [
+            {
+              "guideline": "中国高血压防治指南2024",
+              "edition": "2024年版",
+              "locator": "要点5E 高血压的药物治疗",
+              "quote": "血压≥160/100 mmHg,高于目标血压20/10 mmHg的高危/很高危患者,或单药治疗未达标的高血压患者应进行联合降压治疗",
+              "url": "",
+              "quote_matched": true
+            }
+          ],
+          "placeholder": "氨氯地平5 mg qd，必要时联合ARB。"
+        },
+        {
+          "field": "血压目标",
+          "type": "text",
+          "question": "血压目标",
+          "reason": "设定控制目标",
+          "card": "降压治疗目标",
+          "options": [],
+          "required": true,
+          "example": "诊室血压<140/90 mmHg。",
+          "show_when": {},
+          "placeholder": "诊室血压<140/90 mmHg。"
+        },
+        {
+          "field": "随访计划",
+          "type": "text",
+          "question": "随访计划",
+          "reason": "长期管理",
+          "card": "",
+          "options": [],
+          "required": false,
+          "example": "4周后复诊评估血压达标情况。",
+          "show_when": {},
+          "placeholder": "4周后复诊评估血压达标情况。"
+        }
+      ]
+    }
+  ]
+}
